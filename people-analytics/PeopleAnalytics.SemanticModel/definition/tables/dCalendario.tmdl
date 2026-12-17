@@ -1,0 +1,120 @@
+table dCalendario
+	dataCategory: Time
+	lineageTag: f0cb0e0f-f37d-5dca-a03e-218c3ce1c075
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 07d6581d-84b1-5e1a-8071-41dca45b8d63
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d1fdf63-fe74-529b-b53f-e35c61046672
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês (nº)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a14261ba-2eb2-5957-aaaf-afbc1cab49b7
+		summarizeBy: none
+		sourceColumn: Mês (nº)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês'
+		dataType: string
+		lineageTag: 63b25ed0-b149-5be0-bdac-004cc0af56f8
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Mês (nº)'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano-mês (nº)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc50b5a4-a262-5580-a02a-84d2cbaebcf0
+		summarizeBy: none
+		sourceColumn: Ano-mês (nº)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano-mês'
+		dataType: string
+		lineageTag: 2691c132-a975-5640-94e2-fabf2b0b0877
+		summarizeBy: none
+		sourceColumn: Ano-mês
+		sortByColumn: 'Ano-mês (nº)'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do mês'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 0ba9acde-2796-5d88-a7cb-7fa6bdb73b42
+		summarizeBy: none
+		sourceColumn: Início do mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Trimestre
+		dataType: string
+		lineageTag: 708beb4c-552f-5660-b4b6-ed73f8fbefc2
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da semana (nº)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a69e618d-577d-570d-8dea-67189c3db446
+		summarizeBy: none
+		sourceColumn: Dia da semana (nº)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da semana'
+		dataType: string
+		lineageTag: 55e2bb27-311b-5ef8-a9c7-2cc1ccce1b51
+		summarizeBy: none
+		sourceColumn: Dia da semana
+		sortByColumn: 'Dia da semana (nº)'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Datas = List.Dates(#date(2022, 1, 1), Duration.Days(#date(2026, 11, 30) - #date(2022, 1, 1)) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.TransformColumnTypes(Table.FromList(Datas, Splitter.SplitByNothing(), {"Data"}), {{"Data", type date}}),
+				    Ano = Table.AddColumn(Base, "Ano", each Date.Year([Data]), Int64.Type),
+				    MesNum = Table.AddColumn(Ano, "Mês (nº)", each Date.Month([Data]), Int64.Type),
+				    Mes = Table.AddColumn(MesNum, "Mês", each Text.Proper(Text.Start(Date.ToText([Data], "MMMM", "pt-BR"), 3)), type text),
+				    AnoMesNum = Table.AddColumn(Mes, "Ano-mês (nº)", each Date.Year([Data]) * 100 + Date.Month([Data]), Int64.Type),
+				    AnoMes = Table.AddColumn(AnoMesNum, "Ano-mês", each Text.Proper(Text.Start(Date.ToText([Data], "MMMM", "pt-BR"), 3)) & "/" & Text.End(Text.From(Date.Year([Data])), 2), type text),
+				    InicioMes = Table.AddColumn(AnoMes, "Início do mês", each Date.StartOfMonth([Data]), type date),
+				    Trimestre = Table.AddColumn(InicioMes, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Data])) & "/" & Text.From(Date.Year([Data])), type text),
+				    DiaSemNum = Table.AddColumn(Trimestre, "Dia da semana (nº)", each Date.DayOfWeek([Data], Day.Monday) + 1, Int64.Type),
+				    DiaSem = Table.AddColumn(DiaSemNum, "Dia da semana", each Text.Proper(Text.Start(Date.ToText([Data], "dddd", "pt-BR"), 3)), type text)
+				in
+				    DiaSem
+
+	annotation PBI_ResultType = Table

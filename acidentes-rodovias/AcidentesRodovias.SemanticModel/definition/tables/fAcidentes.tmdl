@@ -1,0 +1,176 @@
+table fAcidentes
+	lineageTag: 60937f6c-76c3-5163-9030-d45712b7055e
+
+	column ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d3fde0e-e2b6-5b80-9796-bf3bf1c49a6c
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 1fe49b20-dbec-5237-8bd9-af2f11eba15a
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 27a1a522-9274-5817-bd28-96c43b5313cc
+		summarizeBy: none
+		sourceColumn: Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 2729b1e2-ab67-55c0-b47f-c18bad9e6dc1
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column BR
+		dataType: int64
+		formatString: 0
+		lineageTag: 5040956e-3713-50a9-8a21-f9b045a4af55
+		summarizeBy: none
+		sourceColumn: BR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Município'
+		dataType: string
+		lineageTag: 8c46d04e-f124-57d0-aed9-21a4dd09a887
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Município
+
+		annotation SummarizationSetBy = Automatic
+
+	column Causa
+		dataType: string
+		lineageTag: 003a337b-8999-5914-958f-33c17f6d583d
+		summarizeBy: none
+		sourceColumn: Causa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de acidente'
+		dataType: string
+		lineageTag: 3daf1269-24e2-5247-b0a6-edf148bbceec
+		summarizeBy: none
+		sourceColumn: Tipo de acidente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação'
+		dataType: string
+		lineageTag: c470687d-6712-571f-ae67-9bd5dd63a522
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fase do dia'
+		dataType: string
+		lineageTag: e3bff39d-3418-5213-b09a-5c86d44814f2
+		summarizeBy: none
+		sourceColumn: Fase do dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Condição meteorológica'
+		dataType: string
+		lineageTag: 6ea42700-1889-533c-a718-656d07220dec
+		summarizeBy: none
+		sourceColumn: Condição meteorológica
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de pista'
+		dataType: string
+		lineageTag: 5391c4c3-f822-5f57-bacc-01086ba885b3
+		summarizeBy: none
+		sourceColumn: Tipo de pista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traçado da via'
+		dataType: string
+		lineageTag: 648a158b-53fd-5aec-9a72-aa3256a5bcba
+		summarizeBy: none
+		sourceColumn: Traçado da via
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: 89bef8c1-8aae-5e6d-b473-92bf880b6f4e
+		summarizeBy: sum
+		sourceColumn: Pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mortos
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dfc5f48-b0fa-52fd-9322-7aba7d128371
+		summarizeBy: sum
+		sourceColumn: Mortos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Feridos graves'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b95b770-1288-553d-93ad-98650f7f0caa
+		summarizeBy: sum
+		sourceColumn: Feridos graves
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Feridos leves'
+		dataType: int64
+		formatString: 0
+		lineageTag: 129ccebc-a3b1-5c37-8ea2-b743868de504
+		summarizeBy: sum
+		sourceColumn: Feridos leves
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Veículos'
+		dataType: int64
+		formatString: 0
+		lineageTag: c0c98515-862f-5765-9e4b-99b9df71da31
+		summarizeBy: sum
+		sourceColumn: Veículos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAcidentes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Binary.Decompress(File.Contents(PastaDados & "acidentes.csv.gz"), Compression.GZip), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"id", "data", "hora", "uf", "br", "municipio", "causa_acidente", "tipo_acidente", "classificacao", "fase_dia", "condicao_meteorologica", "tipo_pista", "tracado_via", "pessoas", "mortos", "feridos_graves", "feridos_leves", "veiculos"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"id", Int64.Type}, {"data", type date}, {"hora", Int64.Type}, {"uf", type text}, {"br", Int64.Type}, {"municipio", type text}, {"causa_acidente", type text}, {"tipo_acidente", type text}, {"classificacao", type text}, {"fase_dia", type text}, {"condicao_meteorologica", type text}, {"tipo_pista", type text}, {"tracado_via", type text}, {"pessoas", Int64.Type}, {"mortos", Int64.Type}, {"feridos_graves", Int64.Type}, {"feridos_leves", Int64.Type}, {"veiculos", Int64.Type}}, "en-US"),
+				    Preenchidas = Table.ReplaceValue(Tipos, null, "Não informado", Replacer.ReplaceValue, {"uf", "municipio", "causa_acidente", "tipo_acidente", "classificacao", "fase_dia", "condicao_meteorologica", "tipo_pista", "tracado_via"}),
+				    Renomeadas = Table.RenameColumns(Preenchidas, {{"id", "ID"}, {"data", "Data"}, {"hora", "Hora"}, {"uf", "UF"}, {"br", "BR"}, {"municipio", "Município"}, {"causa_acidente", "Causa"}, {"tipo_acidente", "Tipo de acidente"}, {"classificacao", "Classificação"}, {"fase_dia", "Fase do dia"}, {"condicao_meteorologica", "Condição meteorológica"}, {"tipo_pista", "Tipo de pista"}, {"tracado_via", "Traçado da via"}, {"pessoas", "Pessoas"}, {"mortos", "Mortos"}, {"feridos_graves", "Feridos graves"}, {"feridos_leves", "Feridos leves"}, {"veiculos", "Veículos"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

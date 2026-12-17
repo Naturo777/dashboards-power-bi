@@ -1,0 +1,19 @@
+data,municipio,uf,tipo,estacao,mortos,desabrigados_desalojados,danos_economicos
+2011-01-13,Nova Friburgo,RJ,Enxurradas,Verão,420,8300,6010202856.4
+2011-01-12,Teresópolis,RJ,Enxurradas,Verão,355,15837,2702993292.02
+2022-02-15,Petrópolis,RJ,Chuvas Intensas,Verão,235,11767,121763072.59
+2011-01-12,Petrópolis,RJ,Enxurradas,Verão,68,9141,889804363.37
+2013-04-26,Milagres,BA,Estiagem e Seca,Outono,64,0,4890137.54
+2022-05-29,Jaboatão dos Guararapes,PE,Chuvas Intensas,Outono,64,99889,1161670079.43
+2010-04-05,Rio de Janeiro,RJ,Movimento de Massa,Outono,57,5050,0.0
+2023-02-18,São Sebastião,SP,Chuvas Intensas,Verão,56,0,739065.58
+2010-01-06,Angra dos Reis,RJ,Movimento de Massa,Verão,52,2936,0.0
+2010-04-05,Niterói,RJ,Movimento de Massa,Outono,48,2341,0.0
+2024-04-27,São Leopoldo,RS,Chuvas Intensas,Outono,9,180000,4855592547.12
+2008-11-23,Blumenau,SC,Enxurradas,Primavera,24,30209,3258656693.73
+2008-11-23,Itajaí,SC,Enxurradas,Primavera,5,20137,2284979684.88
+2005-06-08,Corumbá,MS,Estiagem e Seca,Inverno,0,0,2039710769.51
+2018-05-16,Jequitaí,MG,Estiagem e Seca,Outono,0,0,1920208090.34
+2022-03-20,Petrópolis,RJ,Chuvas Intensas,Outono,7,1407,1728065648.95
+2021-03-11,Sorriso,MT,Chuvas Intensas,Outono,0,0,1605654538.47
+2022-01-03,Maracaju,MS,Estiagem e Seca,Verão,0,0,1535248943.15

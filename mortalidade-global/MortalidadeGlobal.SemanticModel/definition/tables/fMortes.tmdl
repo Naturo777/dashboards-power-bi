@@ -1,0 +1,56 @@
+table fMortes
+	lineageTag: 58970709-8ee6-5e53-a286-5657800c2154
+
+	column PaisID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 571d0aa2-7c1a-5465-9270-5f77a519fcf5
+		summarizeBy: none
+		sourceColumn: PaisID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 57ed9b79-8843-5bc8-89f2-c5e253d95cb0
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgenteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa9af557-6caa-544e-9fef-e768028e4255
+		summarizeBy: none
+		sourceColumn: AgenteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mortes
+		dataType: double
+		formatString: #,0
+		lineageTag: 7e1fc260-54b7-5532-9804-330be3797b43
+		summarizeBy: none
+		sourceColumn: Mortes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fMortes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "mortes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"pais_id", "ano", "agente_id", "mortes"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"pais_id", Int64.Type}, {"ano", Int64.Type}, {"agente_id", Int64.Type}, {"mortes", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"pais_id", "PaisID"}, {"ano", "Ano"}, {"agente_id", "AgenteID"}, {"mortes", "Mortes"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

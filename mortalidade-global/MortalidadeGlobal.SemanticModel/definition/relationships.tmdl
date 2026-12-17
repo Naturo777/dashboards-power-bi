@@ -1,0 +1,47 @@
+relationship 9fb3259e-1b06-588d-803f-c56ecaa4f7cb
+	fromColumn: fMortes.PaisID
+	toColumn: dPaises.PaisID
+
+relationship 9a4401b6-0b4b-5cfa-a07d-e42f5d9ebe02
+	fromColumn: fTaxas.PaisID
+	toColumn: dPaises.PaisID
+
+relationship 51d1cdca-43ce-542e-a798-280bf383389a
+	fromColumn: fPopulacao.PaisID
+	toColumn: dPaises.PaisID
+
+relationship 72191b4d-69b2-5e77-8939-90caca82396d
+	fromColumn: fGasto.PaisID
+	toColumn: dPaises.PaisID
+
+relationship ce85f8d8-5515-5c4e-b599-6464ea6e6a13
+	fromColumn: fPrevencao.PaisID
+	toColumn: dPaises.PaisID
+
+relationship a40f66a8-c5db-5099-8571-4149026e94cf
+	fromColumn: fMortes.Ano
+	toColumn: dAno.Ano
+
+relationship be8c298a-6bd8-57e2-8bd5-096f393aff9c
+	fromColumn: fTaxas.Ano
+	toColumn: dAno.Ano
+
+relationship c2e7cd43-4921-5143-ab8f-69494737e9a9
+	fromColumn: fPopulacao.Ano
+	toColumn: dAno.Ano
+
+relationship e18bcacb-d307-5650-8df9-7f7ffbf84926
+	fromColumn: fGasto.Ano
+	toColumn: dAno.Ano
+
+relationship b992f837-50a0-531c-b2eb-d053e5683461
+	fromColumn: fPrevencao.Ano
+	toColumn: dAno.Ano
+
+relationship 01ee5dae-78b3-5679-82a1-eb0f98ea9b95
+	fromColumn: fMortes.AgenteID
+	toColumn: dAgentes.AgenteID
+
+relationship 91fd0d88-6d0f-55a4-98e8-1aa8bd2c8066
+	fromColumn: fTaxas.AgenteID
+	toColumn: dAgentes.AgenteID

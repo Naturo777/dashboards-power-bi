@@ -1,0 +1,61 @@
+table fGasto
+	lineageTag: 98f368b8-76ca-5ecc-bd53-e3753074c239
+
+	column PaisID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9cece057-2741-50ea-a3eb-3943b75ed5de
+		summarizeBy: none
+		sourceColumn: PaisID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: deb0f57f-fc73-5fc3-8f91-4204ed7d83f2
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto em saúde % PIB'
+		dataType: double
+		lineageTag: 1a557a7f-2fa9-5b1f-b817-e158cca1eea7
+		summarizeBy: none
+		sourceColumn: Gasto em saúde % PIB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto em saúde per capita'
+		dataType: double
+		lineageTag: dee930ab-4dfe-5660-bf1f-7f3961e36814
+		summarizeBy: none
+		sourceColumn: Gasto em saúde per capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto em saúde % orçamento'
+		dataType: double
+		lineageTag: 5200d7cf-0503-52b3-ab3b-52b914e1254c
+		summarizeBy: none
+		sourceColumn: Gasto em saúde % orçamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fGasto = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "gasto_saude.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"pais_id", "ano", "gasto_pct_pib", "gasto_per_capita", "gasto_pct_orcamento"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"pais_id", Int64.Type}, {"ano", Int64.Type}, {"gasto_pct_pib", type number}, {"gasto_per_capita", type number}, {"gasto_pct_orcamento", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"pais_id", "PaisID"}, {"ano", "Ano"}, {"gasto_pct_pib", "Gasto em saúde % PIB"}, {"gasto_per_capita", "Gasto em saúde per capita"}, {"gasto_pct_orcamento", "Gasto em saúde % orçamento"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

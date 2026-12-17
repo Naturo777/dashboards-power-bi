@@ -1,0 +1,22 @@
+table dAno
+	lineageTag: c72a885b-dcf4-5423-9432-4be80979bd3d
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: cefa8792-8b88-5c2b-a0c1-410e904dbfb2
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dAno = m
+		mode: import
+		source =
+				let
+				    Anos = Table.FromList({2017..2023}, Splitter.SplitByNothing(), {"Ano"}),
+				    Tipos = Table.TransformColumnTypes(Anos, {{"Ano", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

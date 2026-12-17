@@ -1,0 +1,4 @@
+expression PastaDados = "C:\Users\mmfal\Documents\powerbi-portfolio\danos-climaticos\dados\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 77395f44-e346-5a78-94b0-050f3a846601
+
+	annotation PBI_ResultType = Text

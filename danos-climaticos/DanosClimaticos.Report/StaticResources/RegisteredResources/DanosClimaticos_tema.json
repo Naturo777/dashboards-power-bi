@@ -1,0 +1,40 @@
+{
+  "name": "Danos climáticos",
+  "dataColors": [
+    "#448AFF",
+    "#EC4647",
+    "#F2A600",
+    "#1F6FCF",
+    "#008A17",
+    "#6A4CE2",
+    "#EE7FAC"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1D22",
+  "tableAccent": "#448AFF",
+  "good": "#1A7F37",
+  "neutral": "#8A8F99",
+  "bad": "#C62828",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B606B"
+    }
+  }
+}

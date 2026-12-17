@@ -1,0 +1,41 @@
+{
+  "name": "People Analytics",
+  "dataColors": [
+    "#00A088",
+    "#6A4CE2",
+    "#F47230",
+    "#257DE0",
+    "#F2A600",
+    "#EE7FAC",
+    "#008A17",
+    "#EC4647"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1D22",
+  "tableAccent": "#00A088",
+  "good": "#1A7F37",
+  "neutral": "#8A8F99",
+  "bad": "#C62828",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B606B"
+    }
+  }
+}

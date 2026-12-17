@@ -1,0 +1,54 @@
+table fAusencias
+	lineageTag: d97cf099-7436-5327-ac06-1ec930153bb3
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b10e98d7-782d-5605-98ed-afba0290999b
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Matrícula'
+		dataType: string
+		isHidden
+		lineageTag: a41246bf-572f-5961-b1c1-9d3b1c522f04
+		summarizeBy: none
+		sourceColumn: Matrícula
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de ausência'
+		dataType: string
+		lineageTag: 42a15151-28bd-54fb-9978-c63dd69d9ade
+		summarizeBy: none
+		sourceColumn: Tipo de ausência
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias
+		dataType: int64
+		formatString: #,0
+		lineageTag: 86db756d-56d7-5edc-aa6a-63c7cc355e69
+		summarizeBy: none
+		sourceColumn: Dias
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAusencias = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "ausencias.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"data", "matricula", "tipo", "dias"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"data", type date}, {"matricula", type text}, {"tipo", type text}, {"dias", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"data", "Data"}, {"matricula", "Matrícula"}, {"tipo", "Tipo de ausência"}, {"dias", "Dias"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

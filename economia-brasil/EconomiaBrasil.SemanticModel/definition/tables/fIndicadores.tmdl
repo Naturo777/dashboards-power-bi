@@ -1,0 +1,45 @@
+table fIndicadores
+	lineageTag: dae48cd0-8676-5002-ba50-a981d5453d69
+
+	column Data
+		dataType: dateTime
+		formatString: mmm/yyyy
+		lineageTag: 3717d8e5-730d-5171-bbb5-be4df8ab31d6
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		formatString: 0.00
+		lineageTag: bd7fabaa-1ace-54e6-9b9c-b9ee4ef26ea2
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicador
+		dataType: string
+		lineageTag: b6d4d0b1-f7e8-555e-967c-76b28277f33d
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fIndicadores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "indicadores_bcb.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"data", "indicador", "valor"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"data", type date}, {"indicador", type text}, {"valor", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"data", "Data"}, {"indicador", "Indicador"}, {"valor", "Valor"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

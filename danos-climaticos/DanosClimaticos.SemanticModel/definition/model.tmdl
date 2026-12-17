@@ -1,0 +1,22 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PastaDados", "fDesastres", "dEstados", "dTipos", "dEstacoes", "fEventosExtremos"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fDesastres
+ref table dEstados
+ref table dTipos
+ref table dEstacoes
+ref table fEventosExtremos
+ref table _Medidas
+

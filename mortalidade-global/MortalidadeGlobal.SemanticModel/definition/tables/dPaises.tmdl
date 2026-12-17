@@ -1,0 +1,71 @@
+table dPaises
+	lineageTag: fcbd40f7-acfe-5188-b4d5-d5541471fc9b
+
+	column PaisID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 953da8f1-3389-53d6-a192-76b6f8786fcb
+		summarizeBy: none
+		sourceColumn: PaisID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISO3
+		dataType: string
+		lineageTag: 06305408-9e4a-5339-9a8d-d684b517d1c0
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'País'
+		dataType: string
+		lineageTag: a92bdb31-1425-5f7e-99bd-53cbc128a259
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Região'
+		dataType: string
+		lineageTag: 38ef8e64-3bea-50b6-9f93-3dc89ef22faa
+		summarizeBy: none
+		sourceColumn: Região
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo de renda'
+		dataType: string
+		lineageTag: 1f35f5d9-609f-5cce-baf3-b930e0d66361
+		summarizeBy: none
+		sourceColumn: Grupo de renda
+		sortByColumn: 'Ordem renda'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem renda'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6d02000-69db-5598-b9a6-692302bd8573
+		summarizeBy: none
+		sourceColumn: Ordem renda
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dPaises = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "paises.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"pais_id", "iso3", "pais", "regiao", "renda", "ordem_renda"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"pais_id", Int64.Type}, {"iso3", type text}, {"pais", type text}, {"regiao", type text}, {"renda", type text}, {"ordem_renda", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"pais_id", "PaisID"}, {"iso3", "ISO3"}, {"pais", "País"}, {"regiao", "Região"}, {"renda", "Grupo de renda"}, {"ordem_renda", "Ordem renda"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

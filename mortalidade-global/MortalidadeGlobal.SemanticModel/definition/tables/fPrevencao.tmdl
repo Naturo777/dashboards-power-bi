@@ -1,0 +1,53 @@
+table fPrevencao
+	lineageTag: d4fafdbe-f0db-5110-9663-c674008bcff4
+
+	column PaisID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 99442db4-dbe8-536d-8c37-0192e8933738
+		summarizeBy: none
+		sourceColumn: PaisID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: afb03bb5-021e-5326-8cc8-49d011d42236
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 3e54d2e9-bcd0-5fe5-a60d-69229c3a0e38
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicador
+		dataType: string
+		lineageTag: 5748621d-4693-55a8-b62b-00dec2e7af82
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fPrevencao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "prevencao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"pais_id", "ano", "valor", "indicador"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"pais_id", Int64.Type}, {"ano", Int64.Type}, {"valor", type number}, {"indicador", type text}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"pais_id", "PaisID"}, {"ano", "Ano"}, {"valor", "Valor"}, {"indicador", "Indicador"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

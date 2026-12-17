@@ -1,0 +1,120 @@
+table _Medidas
+	lineageTag: 14d08697-e412-5c45-aea3-02ed8852b8e5
+
+	measure 'Mortes (todas as causas)' = ```
+			CALCULATE(
+			    SUM(fMortes[Mortes]),
+			    REMOVEFILTERS(dAgentes),
+			    dAgentes[AgenteID] = 0
+			)
+			```
+		formatString: #,0
+		displayFolder: Mortes
+		lineageTag: 36e9acae-fb85-59b6-bf10-71275e15df8f
+
+	/// Soma das mortes pelos agentes selecionados entre os 5 maiores
+	measure 'Mortes pelos 5 agentes' = CALCULATE(SUM(fMortes[Mortes]), KEEPFILTERS(dAgentes[AgenteID] <> 0))
+		formatString: #,0
+		displayFolder: Mortes
+		lineageTag: c8178e3a-ce62-586d-8cf2-3d7853064f48
+
+	/// Quanto das mortes por todas as causas vem dos agentes selecionados
+	measure 'Parcela das mortes %' = DIVIDE([Mortes pelos 5 agentes], [Mortes (todas as causas)])
+		formatString: 0.0%
+		displayFolder: Mortes
+		lineageTag: dd8aad60-7685-5709-84a2-5584db069bf1
+
+	measure 'População' = SUM(fPopulacao[População])
+		formatString: #,0
+		displayFolder: Mortes
+		lineageTag: 8df1bfe8-5c78-59de-a65f-b94dc34d1af7
+
+	/// Taxa bruta: depende da idade da população
+	measure 'Mortes por 100 mil habitantes' = DIVIDE([Mortes pelos 5 agentes], [População]) * 100000
+		formatString: #,0.0
+		displayFolder: Mortes
+		lineageTag: 6d7907c6-c2e1-56e3-b48c-8ccf0ab3bf13
+
+	/// Mortes por 100 mil habitantes com a mesma estrutura etária para todos, ponderada pela população
+	measure 'Taxa padronizada por idade' = ```
+			CALCULATE(VAR Linhas =
+			        ADDCOLUMNS(
+			            SUMMARIZE(FILTER(fTaxas, NOT ISBLANK(fTaxas[Taxa padronizada])), fTaxas[PaisID], fTaxas[Ano]),
+			            "@Taxa", CALCULATE(SUM(fTaxas[Taxa padronizada])),
+			            "@Pop", LOOKUPVALUE(fPopulacao[População], fPopulacao[PaisID], fTaxas[PaisID], fPopulacao[Ano], fTaxas[Ano])
+			        )
+			    RETURN
+			        DIVIDE(SUMX(Linhas, [@Taxa] * [@Pop]), SUMX(Linhas, [@Pop])),
+			    KEEPFILTERS(dAgentes[AgenteID] <> 0)
+			)
+			```
+		formatString: #,0.0
+		displayFolder: Mortes
+		lineageTag: 4227d339-b44c-544d-b93f-60859fb648e1
+
+	measure 'Taxa padronizada (todas as causas)' = ```
+			CALCULATE(VAR Linhas =
+			        ADDCOLUMNS(
+			            SUMMARIZE(FILTER(fTaxas, NOT ISBLANK(fTaxas[Taxa padronizada])), fTaxas[PaisID], fTaxas[Ano]),
+			            "@Taxa", CALCULATE(SUM(fTaxas[Taxa padronizada])),
+			            "@Pop", LOOKUPVALUE(fPopulacao[População], fPopulacao[PaisID], fTaxas[PaisID], fPopulacao[Ano], fTaxas[Ano])
+			        )
+			    RETURN
+			        DIVIDE(SUMX(Linhas, [@Taxa] * [@Pop]), SUMX(Linhas, [@Pop])),
+			    REMOVEFILTERS(dAgentes),
+			    dAgentes[AgenteID] = 0
+			)
+			```
+		formatString: #,0.0
+		displayFolder: Mortes
+		lineageTag: 800d35c8-f8c9-5bba-b836-58cb03ad0aca
+
+	/// Gasto público em saúde por pessoa, média ponderada pela população
+	measure 'Gasto em saúde per capita (US$)' = ```
+			VAR Linhas =
+			    ADDCOLUMNS(
+			        FILTER(fGasto, NOT ISBLANK(fGasto[Gasto em saúde per capita])),
+			        "@Pop", LOOKUPVALUE(fPopulacao[População], fPopulacao[PaisID], fGasto[PaisID], fPopulacao[Ano], fGasto[Ano])
+			    )
+			RETURN
+			    DIVIDE(SUMX(Linhas, fGasto[Gasto em saúde per capita] * [@Pop]), SUMX(Linhas, [@Pop]))
+			```
+		formatString: \U\S\$ #,0
+		displayFolder: Gasto
+		lineageTag: 2c1ad1de-1b09-5fd5-be5d-9fabcf1e2481
+
+	/// Média simples entre os países
+	measure 'Gasto em saúde % do PIB' = AVERAGE(fGasto[Gasto em saúde % PIB])
+		formatString: 0.0
+		displayFolder: Gasto
+		lineageTag: 5ee64681-70c1-506e-8a0e-b09ff9d25ee2
+
+	/// Média entre os países do indicador selecionado (% da população coberta)
+	measure 'Indicador de prevenção' = AVERAGE(fPrevencao[Valor])
+		formatString: 0.0
+		displayFolder: Prevenção
+		lineageTag: 0ce67daa-2453-564a-b324-ebf64e6fca62
+
+	measure 'Países' = DISTINCTCOUNT(fMortes[PaisID])
+		formatString: #,0
+		displayFolder: Mortes
+		lineageTag: ca54139e-4cf4-5e4d-983c-6473435069eb
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f565a0dc-afd1-5af8-8820-52172c4d5ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ```
+				{0}
+				```
+
+	annotation PBI_Id = cbce035c274654ecbeb40109a9e0e293

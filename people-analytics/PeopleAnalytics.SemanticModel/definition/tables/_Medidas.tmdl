@@ -1,0 +1,154 @@
+table _Medidas
+	lineageTag: 14d08697-e412-5c45-aea3-02ed8852b8e5
+
+	/// Pessoas ativas no último dia do período selecionado
+	measure Headcount = ```
+			VAR D = MAX(dCalendario[Data])
+			VAR Ativos =
+			    FILTER(
+			        dFuncionarios,
+			        dFuncionarios[Data de admissão] <= D
+			            && (ISBLANK(dFuncionarios[Data de desligamento]) || dFuncionarios[Data de desligamento] > D)
+			    )
+			RETURN COUNTROWS(Ativos)
+			```
+		formatString: #,0
+		displayFolder: Quadro
+		lineageTag: 65a5845e-1611-51a2-95ce-0b476ef335c1
+
+	/// Média do headcount de fim de mês no período
+	measure 'Headcount médio' = AVERAGEX(VALUES(dCalendario[Ano-mês (nº)]), [Headcount])
+		formatString: #,0
+		displayFolder: Quadro
+		lineageTag: b57c07a4-852d-519d-91c1-0f704c18d5ae
+
+	measure 'Admissões' = CALCULATE(COUNTROWS(dFuncionarios), USERELATIONSHIP(dFuncionarios[Data de admissão], dCalendario[Data]), DISTINCT(dCalendario[Data]))
+		formatString: #,0
+		displayFolder: Movimentação
+		lineageTag: 5bd529c6-f374-53ce-b522-b48da7865365
+
+	measure Desligamentos = CALCULATE(COUNTROWS(dFuncionarios), USERELATIONSHIP(dFuncionarios[Data de desligamento], dCalendario[Data]), DISTINCT(dCalendario[Data]))
+		formatString: #,0
+		displayFolder: Movimentação
+		lineageTag: dad1d04c-068f-5374-a527-ecd7bdf32a5c
+
+	measure 'Desligamentos voluntários' = CALCULATE([Desligamentos], dFuncionarios[Tipo de desligamento] = "Voluntário")
+		formatString: #,0
+		displayFolder: Movimentação
+		lineageTag: 60401207-2fce-540b-a1da-2297db18082b
+
+	measure 'Saldo de contratações' = [Admissões] - [Desligamentos]
+		formatString: +#,0;-#,0;0
+		displayFolder: Movimentação
+		lineageTag: e15db2f3-2846-5014-8bee-ad9f10d375fe
+
+	/// Desligamentos no período divididos pelo headcount médio
+	measure 'Turnover %' = DIVIDE([Desligamentos], [Headcount médio])
+		formatString: 0.0%
+		displayFolder: Rotatividade
+		lineageTag: 2fa6f94d-ccc4-5e3b-9a12-987cdcc94bf6
+
+	/// Turnover do período levado para a base de 12 meses, para comparar períodos de tamanhos diferentes
+	measure 'Turnover anualizado %' = DIVIDE([Turnover %] * 12, DISTINCTCOUNT(dCalendario[Ano-mês (nº)]))
+		formatString: 0.0%
+		displayFolder: Rotatividade
+		lineageTag: b2699482-201a-556b-9d38-9d83c9147bf9
+
+	measure 'Turnover voluntário anualizado %' = ```
+			DIVIDE(
+			    DIVIDE([Desligamentos voluntários], [Headcount médio]) * 12,
+			    DISTINCTCOUNT(dCalendario[Ano-mês (nº)])
+			)
+			```
+		formatString: 0.0%
+		displayFolder: Rotatividade
+		lineageTag: c8ef1e38-704b-57bb-8447-4a58e88a812c
+
+	/// Parcela dos desligamentos de pessoas com menos de 12 meses de casa
+	measure 'Saídas no primeiro ano %' = ```
+			DIVIDE(
+			    CALCULATE([Desligamentos], dFuncionarios[Faixa de tempo de casa] = "1. Menos de 1 ano"),
+			    [Desligamentos]
+			)
+			```
+		formatString: 0.0%
+		displayFolder: Rotatividade
+		lineageTag: d0322e3c-4442-56de-9a53-09317ee3fc7b
+
+	/// Salário médio de quem estava ativo no fim do período
+	measure 'Salário médio' = ```
+			VAR D = MAX(dCalendario[Data])
+			VAR Ativos =
+			    FILTER(
+			        dFuncionarios,
+			        dFuncionarios[Data de admissão] <= D
+			            && (ISBLANK(dFuncionarios[Data de desligamento]) || dFuncionarios[Data de desligamento] > D)
+			    )
+			RETURN AVERAGEX(Ativos, dFuncionarios[Salário])
+			```
+		formatString: \R\$ #,0
+		displayFolder: Remuneração
+		lineageTag: b0fdaad4-2ebb-5a6f-a92d-1c99703e562b
+
+	measure 'Folha mensal' = ```
+			VAR D = MAX(dCalendario[Data])
+			VAR Ativos =
+			    FILTER(
+			        dFuncionarios,
+			        dFuncionarios[Data de admissão] <= D
+			            && (ISBLANK(dFuncionarios[Data de desligamento]) || dFuncionarios[Data de desligamento] > D)
+			    )
+			RETURN SUMX(Ativos, dFuncionarios[Salário])
+			```
+		formatString: \R\$ #,0
+		displayFolder: Remuneração
+		lineageTag: cd51eada-9501-5e51-81b5-228cc62ee890
+
+	measure 'Mulheres no quadro %' = ```
+			VAR D = MAX(dCalendario[Data])
+			VAR Ativos =
+			    FILTER(
+			        dFuncionarios,
+			        dFuncionarios[Data de admissão] <= D
+			            && (ISBLANK(dFuncionarios[Data de desligamento]) || dFuncionarios[Data de desligamento] > D)
+			    )
+			RETURN DIVIDE(COUNTROWS(FILTER(Ativos, dFuncionarios[Gênero] = "Feminino")), COUNTROWS(Ativos))
+			```
+		formatString: 0.0%
+		displayFolder: Quadro
+		lineageTag: 2e2e271a-7345-583a-9cd6-fdc83f74f45a
+
+	measure 'Dias de ausência' = SUM(fAusencias[Dias])
+		formatString: #,0
+		displayFolder: Absenteísmo
+		lineageTag: b2866c8a-7711-5453-b9e6-feaac1335d3a
+
+	measure 'Dias úteis' = COUNTROWS(FILTER(dCalendario, dCalendario[Dia da semana (nº)] <= 5))
+		formatString: #,0
+		displayFolder: Absenteísmo
+		lineageTag: b756f7d8-dabc-5b72-81c3-36c29c2b80ad
+
+	/// Dias de ausência divididos pelos dias úteis disponíveis do quadro médio
+	measure 'Taxa de absenteísmo %' = DIVIDE([Dias de ausência], [Headcount médio] * [Dias úteis])
+		formatString: 0.00%
+		displayFolder: Absenteísmo
+		lineageTag: 9adc20c1-6f58-5eb1-a986-1814a35a650a
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f565a0dc-afd1-5af8-8820-52172c4d5ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ```
+				{0}
+				```
+
+	annotation PBI_Id = cbce035c274654ecbeb40109a9e0e293

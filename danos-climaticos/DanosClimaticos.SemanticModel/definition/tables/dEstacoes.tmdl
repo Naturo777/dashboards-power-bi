@@ -1,0 +1,44 @@
+table dEstacoes
+	lineageTag: 89a4f032-c886-530f-810c-6baa7b6ea220
+
+	column 'Estação'
+		dataType: string
+		lineageTag: 1e4adcb2-e703-5978-88a8-ccfe938b4262
+		summarizeBy: none
+		sourceColumn: Estação
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c2073a9-a4d2-5201-a37f-8df0b7809811
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meses
+		dataType: string
+		lineageTag: 70a24fa4-28b0-5e7b-a94f-779beecea62f
+		summarizeBy: none
+		sourceColumn: Meses
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dEstacoes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "estacoes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"estacao", "ordem", "meses"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"estacao", type text}, {"ordem", Int64.Type}, {"meses", type text}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"estacao", "Estação"}, {"ordem", "Ordem"}, {"meses", "Meses"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

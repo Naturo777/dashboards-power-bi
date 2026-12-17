@@ -1,0 +1,153 @@
+table _Medidas
+	lineageTag: 14d08697-e412-5c45-aea3-02ed8852b8e5
+
+	/// Variação do IPCA no mês (%)
+	measure 'IPCA mensal' = CALCULATE(AVERAGE(fIndicadores[Valor]), fIndicadores[Indicador] = "IPCA mensal")
+		formatString: 0.00\%
+		displayFolder: Inflação
+		lineageTag: 0865eb54-1649-5f9a-9f9e-f8bd7354560c
+
+	/// IPCA acumulado nos últimos 12 meses (%)
+	measure 'IPCA 12 meses' = CALCULATE(AVERAGE(fIndicadores[Valor]), fIndicadores[Indicador] = "IPCA 12 meses")
+		formatString: 0.00\%
+		displayFolder: Inflação
+		lineageTag: 4cc72c15-df27-5e33-adaa-296f693ab5bc
+
+	/// Centro da meta do CMN para o ano (%)
+	measure 'Meta de inflação' = ```
+			AVERAGEX(
+			    VALUES(dCalendario[Ano]),
+			    LOOKUPVALUE(dMetaInflacao[Meta de inflação], dMetaInflacao[Ano], dCalendario[Ano])
+			)
+			```
+		formatString: 0.00\%
+		displayFolder: Inflação
+		lineageTag: 81b30ef3-d182-50ab-891e-9da7978f8e69
+
+	/// IPCA composto mês a mês dentro do período selecionado (%)
+	measure 'Inflação acumulada no período' = ```
+			VAR Meses =
+			    CALCULATETABLE(VALUES(fIndicadores[Data]), fIndicadores[Indicador] = "IPCA mensal")
+			RETURN
+			    (PRODUCTX(Meses, 1 + [IPCA mensal] / 100) - 1) * 100
+			```
+		formatString: 0.00\%
+		displayFolder: Inflação
+		lineageTag: 45340d6b-c8db-598a-a224-6e0f8b8b351c
+
+	/// Meta da Selic no fim do mês (% ao ano)
+	measure Selic = CALCULATE(AVERAGE(fIndicadores[Valor]), fIndicadores[Indicador] = "Selic meta")
+		formatString: 0.00\%
+		displayFolder: Juros
+		lineageTag: eea728a6-26f2-5c8e-8208-6d379740ae17
+
+	/// Selic descontada a inflação de 12 meses (% ao ano)
+	measure 'Juro real' = ```
+			VAR S = [Selic]
+			VAR I = [IPCA 12 meses]
+			RETURN IF(NOT ISBLANK(S) && NOT ISBLANK(I), ((1 + S / 100) / (1 + I / 100) - 1) * 100)
+			```
+		formatString: 0.00\%
+		displayFolder: Juros
+		lineageTag: 2f88e8f0-15f6-5359-8162-6c3b141602c3
+
+	/// Taxa de desocupação da PNAD Contínua (%)
+	measure Desemprego = CALCULATE(AVERAGE(fIndicadores[Valor]), fIndicadores[Indicador] = "Desemprego")
+		formatString: 0.0\%
+		displayFolder: Emprego
+		lineageTag: d5af2802-eab9-55cc-ae2c-5f9ffbd79d9c
+
+	/// Dólar comercial, venda, média do mês
+	measure 'Dólar' = CALCULATE(AVERAGE(fIndicadores[Valor]), fIndicadores[Indicador] = "Dólar")
+		formatString: \R\$ 0.00
+		displayFolder: Câmbio
+		lineageTag: 2f06c7c9-b3ed-5da8-b07f-e1940a2b01ff
+
+	measure 'IPCA 12 meses (último)' = ```
+			VAR UltimaData =
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "IPCA 12 meses")
+			RETURN
+			    CALCULATE([IPCA 12 meses], dCalendario[Data] = UltimaData)
+			```
+		formatString: 0.00\%
+		displayFolder: Último dado
+		lineageTag: 3376926c-b043-5a0a-8425-349f998e3055
+
+	measure 'Selic (último)' = ```
+			VAR UltimaData =
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "Selic meta")
+			RETURN
+			    CALCULATE([Selic], dCalendario[Data] = UltimaData)
+			```
+		formatString: 0.00\%
+		displayFolder: Último dado
+		lineageTag: 00687af0-e5ed-5ef6-a384-d53b038cc9eb
+
+	measure 'Juro real (último)' = ```
+			VAR UltimaData =
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "IPCA 12 meses")
+			RETURN
+			    CALCULATE([Juro real], dCalendario[Data] = UltimaData)
+			```
+		formatString: 0.00\%
+		displayFolder: Último dado
+		lineageTag: 6beba26f-7eb6-576b-9c68-9c01ce83c54e
+
+	measure 'Desemprego (último)' = ```
+			VAR UltimaData =
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "Desemprego")
+			RETURN
+			    CALCULATE([Desemprego], dCalendario[Data] = UltimaData)
+			```
+		formatString: 0.0\%
+		displayFolder: Último dado
+		lineageTag: c5b073a7-8f48-51d8-947a-12f3fd332c17
+
+	measure 'Dólar (último)' = ```
+			VAR UltimaData =
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "Dólar")
+			RETURN
+			    CALCULATE([Dólar], dCalendario[Data] = UltimaData)
+			```
+		formatString: \R\$ 0.00
+		displayFolder: Último dado
+		lineageTag: b8cd5760-8c18-5ba9-aab7-63663e7e8aa3
+
+	measure 'Mês do último IPCA' = ```
+			FORMAT(
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "IPCA 12 meses"),
+			    "mmm/yyyy"
+			)
+			```
+		displayFolder: Último dado
+		lineageTag: 80a47e35-4372-5f3c-98cb-8be8500180b2
+
+	/// Distância do IPCA 12 meses para o centro da meta, em pontos percentuais
+	measure 'IPCA acima da meta (p.p.)' = ```
+			VAR UltimaData =
+			    CALCULATE(MAX(fIndicadores[Data]), fIndicadores[Indicador] = "IPCA 12 meses")
+			RETURN
+			    -[Meta de inflação] + CALCULATE([IPCA 12 meses], dCalendario[Data] = UltimaData)
+			```
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Inflação
+		lineageTag: 2526bf94-23df-5e38-b09e-40ddd3d8b4d8
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f565a0dc-afd1-5af8-8820-52172c4d5ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ```
+				{0}
+				```
+
+	annotation PBI_Id = cbce035c274654ecbeb40109a9e0e293

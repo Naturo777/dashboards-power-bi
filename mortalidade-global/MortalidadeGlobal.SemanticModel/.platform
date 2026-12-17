@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MortalidadeGlobal"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "182cb10c-c19f-5596-aa77-67c6b484c520"
+  }
+}

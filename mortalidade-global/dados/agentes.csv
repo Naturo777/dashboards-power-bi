@@ -1,0 +1,7 @@
+agente_id,agente,grupo,ordem
+0,Todas as causas,Total,0
+1,Doença isquêmica do coração,Doenças cardiovasculares,1
+2,Acidente vascular cerebral (AVC),Doenças cardiovasculares,2
+3,Doença pulmonar obstrutiva crônica (DPOC),Doenças respiratórias crônicas,3
+4,Infecções respiratórias inferiores (pneumonias),Infecções respiratórias,4
+5,COVID-19,Infecções respiratórias,5

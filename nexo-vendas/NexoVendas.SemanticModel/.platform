@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "NexoVendas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "372957f4-88f1-5da0-813d-dc821cf2d9d0"
+  }
+}

@@ -1,0 +1,56 @@
+table fTaxas
+	lineageTag: 325bcfce-e80b-5e0d-b78a-d7cd029315ac
+
+	column PaisID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18b24d03-c431-5ae4-a2bc-2722500fd67b
+		summarizeBy: none
+		sourceColumn: PaisID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 241030c0-7cb4-5179-8544-d0319e74e75b
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgenteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2b7acbad-2ebb-5dc0-afec-f8062bfdb42f
+		summarizeBy: none
+		sourceColumn: AgenteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Taxa padronizada'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bc1eb0b4-8314-5a7d-a90e-e88a39374e26
+		summarizeBy: none
+		sourceColumn: Taxa padronizada
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fTaxas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "taxas_padronizadas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"pais_id", "ano", "agente_id", "taxa_padronizada"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"pais_id", Int64.Type}, {"ano", Int64.Type}, {"agente_id", Int64.Type}, {"taxa_padronizada", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"pais_id", "PaisID"}, {"ano", "Ano"}, {"agente_id", "AgenteID"}, {"taxa_padronizada", "Taxa padronizada"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

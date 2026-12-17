@@ -1,0 +1,17 @@
+relationship 070beb66-45ef-564d-9fbf-ae56a0b932ba
+	fromColumn: fAusencias.Data
+	toColumn: dCalendario.Data
+
+relationship 24c36eb9-8525-5898-b4bb-9d1f126a8d6e
+	fromColumn: fAusencias.'Matrícula'
+	toColumn: dFuncionarios.'Matrícula'
+
+relationship 0a651ffc-1f04-5276-90d3-8d42b5c299e2
+	isActive: false
+	fromColumn: dFuncionarios.'Data de admissão'
+	toColumn: dCalendario.Data
+
+relationship 844faed2-5375-5542-b670-d410ed49662b
+	isActive: false
+	fromColumn: dFuncionarios.'Data de desligamento'
+	toColumn: dCalendario.Data

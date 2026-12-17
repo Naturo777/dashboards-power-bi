@@ -1,0 +1,46 @@
+table fPopulacao
+	lineageTag: 33de8c53-122d-5ff9-9f1a-1292064c3f2c
+
+	column PaisID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: be507f9e-5830-5f0d-9cfe-03647adc15db
+		summarizeBy: none
+		sourceColumn: PaisID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dd622081-2549-5e48-ab88-40a7b4f98ca1
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'População'
+		dataType: int64
+		formatString: #,0
+		lineageTag: a05c58f4-7631-5a70-ba3b-1137564d9fe1
+		summarizeBy: none
+		sourceColumn: População
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fPopulacao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "populacao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"pais_id", "ano", "populacao"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"pais_id", Int64.Type}, {"ano", Int64.Type}, {"populacao", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"pais_id", "PaisID"}, {"ano", "Ano"}, {"populacao", "População"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

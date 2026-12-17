@@ -1,0 +1,53 @@
+table fDespesas
+	lineageTag: 8cd691b1-5732-5810-bcc6-f6c797e7c970
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b8c6322d-d565-55af-9269-c1fab79f76aa
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Categoria da despesa'
+		dataType: string
+		lineageTag: 93a6fb29-bba4-5b5b-a16f-4b38164b8144
+		summarizeBy: none
+		sourceColumn: Categoria da despesa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição'
+		dataType: string
+		lineageTag: e72e0524-af49-56f9-84d5-eba116d12edc
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		formatString: \R\$ #,0.00
+		lineageTag: 5dbf5f04-4000-5bbc-afb0-05c6515619fa
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fDespesas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "despesas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"data", "categoria", "descricao", "valor"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"data", type date}, {"categoria", type text}, {"descricao", type text}, {"valor", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"data", "Data"}, {"categoria", "Categoria da despesa"}, {"descricao", "Descrição"}, {"valor", "Valor"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

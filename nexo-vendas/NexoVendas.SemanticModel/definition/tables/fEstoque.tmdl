@@ -1,0 +1,64 @@
+table fEstoque
+	lineageTag: 68327636-f57e-57a8-ad14-c818aa2c6479
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 9cd34e59-828b-5a32-b46f-ea06edd47482
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProdutoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ab3931b-1514-5d18-bce3-f96553092112
+		summarizeBy: none
+		sourceColumn: ProdutoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 58ca26bd-a6fa-524c-83be-2ba137184c0d
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: #,0
+		lineageTag: fd8682f2-214f-5b8f-8f2d-a644e1f935d3
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo após'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6dea706b-d2cf-5117-b89d-d2d88b5419f5
+		summarizeBy: none
+		sourceColumn: Saldo após
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fEstoque = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "movimentos_estoque.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"data", "produto_id", "tipo", "quantidade", "saldo_apos"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"data", type date}, {"produto_id", Int64.Type}, {"tipo", type text}, {"quantidade", Int64.Type}, {"saldo_apos", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"data", "Data"}, {"produto_id", "ProdutoID"}, {"tipo", "Tipo"}, {"quantidade", "Quantidade"}, {"saldo_apos", "Saldo após"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,122 @@
+table _Medidas
+	lineageTag: 14d08697-e412-5c45-aea3-02ed8852b8e5
+
+	measure Acidentes = COUNTROWS(fAcidentes)
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: b696dc69-1ff1-5c82-abbe-434cf91a8236
+
+	measure Mortes = SUM(fAcidentes[Mortos])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 9d19c31e-3c96-58f0-9650-be14b97c70ab
+
+	measure 'Feridos graves' = SUM(fAcidentes[Feridos graves])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 54eb133b-c7a7-5c12-84b6-e8352093dcd5
+
+	measure Feridos = SUM(fAcidentes[Feridos graves]) + SUM(fAcidentes[Feridos leves])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 2d071794-b778-5bf0-9d3f-4067517ae4ec
+
+	measure 'Acidentes com mortes' = CALCULATE([Acidentes], fAcidentes[Classificação] = "Com Vítimas Fatais")
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 43977efc-f28c-5657-8a89-0a101b837faf
+
+	/// Índice de gravidade: quantas pessoas morrem a cada 100 acidentes
+	measure 'Mortes por 100 acidentes' = DIVIDE([Mortes], [Acidentes]) * 100
+		formatString: #,0.0
+		displayFolder: Gravidade
+		lineageTag: 7e01365f-4769-5ad8-a3ce-db1146756c26
+
+	/// Parcela dos acidentes que tiveram ao menos uma morte
+	measure 'Letalidade %' = DIVIDE([Acidentes com mortes], [Acidentes])
+		formatString: 0.0%
+		displayFolder: Gravidade
+		lineageTag: 240799e5-4461-5e48-b22e-21ac5e05bb77
+
+	measure 'Dias no período' = COUNTROWS(dCalendario)
+		formatString: #,0
+		displayFolder: Por dia
+		lineageTag: acc15c7a-5f8c-5da4-83fa-b1692d2da12d
+
+	measure 'Mortes por dia' = DIVIDE([Mortes], [Dias no período])
+		formatString: #,0.0
+		displayFolder: Por dia
+		lineageTag: c4b61040-7e61-54bf-9d54-dd24c7b074e4
+
+	measure 'Acidentes por dia' = DIVIDE([Acidentes], [Dias no período])
+		formatString: #,0.0
+		displayFolder: Por dia
+		lineageTag: dd9e2743-f6b2-5de7-9bd1-f31bad0bb271
+
+	measure 'Mortes por dia em dia útil' = ```
+			CALCULATE(
+			    [Mortes por dia],
+			    REMOVEFILTERS(dCalendario[Tipo de dia], dCalendario[Feriado]),
+			    dCalendario[Tipo de dia] = "Dia útil"
+			)
+			```
+		formatString: #,0.0
+		displayFolder: Por dia
+		lineageTag: 89b0d869-b340-563c-b283-317d66cd33d3
+
+	/// Quanto as mortes por dia ficam acima (ou abaixo) da média dos dias úteis comuns
+	measure 'Diferença vs dia útil %' = ```
+			VAR Base = [Mortes por dia em dia útil]
+			RETURN DIVIDE([Mortes por dia] - Base, Base)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Por dia
+		lineageTag: ef6df90c-2eda-56b4-91de-fd38936225d7
+
+	/// Mortes por dia só nas janelas de feriado; vazio nos demais dias
+	measure 'Mortes por dia no feriado' = ```
+			IF(
+			    SELECTEDVALUE(dCalendario[Feriado]) <> "",
+			    [Mortes por dia]
+			)
+			```
+		formatString: #,0.0
+		displayFolder: Por dia
+		lineageTag: c0fa9492-8acb-5aa8-85ad-0b92d844becc
+
+	measure 'Mortes no ano anterior' = CALCULATE([Mortes], SAMEPERIODLASTYEAR(dCalendario[Data]))
+		formatString: #,0
+		displayFolder: Comparação
+		lineageTag: 80cb87f5-211a-5841-b29c-ea8e726eb3c0
+
+	measure 'Variação anual de mortes %' = ```
+			VAR Anterior = [Mortes no ano anterior]
+			RETURN IF(NOT ISBLANK(Anterior), DIVIDE([Mortes] - Anterior, Anterior))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparação
+		lineageTag: 64fdeeb0-dfa7-5774-a0b6-09b2aa3d0995
+
+	measure 'Participação nas mortes %' = DIVIDE([Mortes], CALCULATE([Mortes], ALLSELECTED(fAcidentes[Causa])))
+		formatString: 0.0%
+		displayFolder: Comparação
+		lineageTag: e35ff506-a618-56d0-9cca-11aa7b6879e0
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f565a0dc-afd1-5af8-8820-52172c4d5ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ```
+				{0}
+				```
+
+	annotation PBI_Id = cbce035c274654ecbeb40109a9e0e293

@@ -1,0 +1,31 @@
+relationship b7060b53-3301-58ff-a36e-70d9dc8245cf
+	fromColumn: fPedidos.Data
+	toColumn: dCalendario.Data
+
+relationship a5d1f08c-a45b-56f6-a6cc-ff2f87405604
+	fromColumn: fVendas.PedidoID
+	toColumn: fPedidos.PedidoID
+
+relationship 89bd7d34-f668-59c4-8a49-3aa4115c240e
+	fromColumn: fVendas.ProdutoID
+	toColumn: dProdutos.ProdutoID
+
+relationship cdce1aac-6052-5552-85c6-2c2739403348
+	fromColumn: fDespesas.Data
+	toColumn: dCalendario.Data
+
+relationship 3fc1fe19-8e1b-5083-b975-7b8b2b8f5b65
+	fromColumn: fEstoque.Data
+	toColumn: dCalendario.Data
+
+relationship ef1ad20a-7c9f-5c52-9d31-a4d475adb6cc
+	fromColumn: fEstoque.ProdutoID
+	toColumn: dProdutos.ProdutoID
+
+relationship b296c7a7-8cad-5913-ab89-c169ddde0689
+	fromColumn: fAvaliacoes.Data
+	toColumn: dCalendario.Data
+
+relationship a2fc092e-7130-562f-9be8-237688e273e5
+	fromColumn: fAvaliacoes.ProdutoID
+	toColumn: dProdutos.ProdutoID

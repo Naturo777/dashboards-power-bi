@@ -1,0 +1,92 @@
+table _Medidas
+	lineageTag: 14d08697-e412-5c45-aea3-02ed8852b8e5
+
+	/// Registros de desastre reconhecidos pela Defesa Civil
+	measure 'Ocorrências' = SUM(fDesastres[Ocorrências])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 5189afb2-cbb6-54b2-a7c8-ef4ee3941b11
+
+	measure Mortes = SUM(fDesastres[Mortos])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 9d19c31e-3c96-58f0-9650-be14b97c70ab
+
+	measure 'Desabrigados e desalojados' = SUM(fDesastres[Desabrigados e desalojados])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: 65d4e1e4-f058-5023-81a3-dfa7c186c080
+
+	measure 'Pessoas afetadas' = SUM(fDesastres[Afetados])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: ba143b47-7dab-5b79-96f0-b28512f77485
+
+	/// Danos materiais + prejuízos públicos + prejuízos privados, em reais da época
+	measure 'Danos econômicos' = SUM(fDesastres[Danos econômicos])
+		formatString: \R\$ #,0
+		displayFolder: Totais
+		lineageTag: ae6f8f40-db4c-55e1-a84c-b78c18e7e2aa
+
+	measure 'Danos por ocorrência' = DIVIDE([Danos econômicos], [Ocorrências])
+		formatString: \R\$ #,0
+		displayFolder: Totais
+		lineageTag: 4c610558-40f5-52fe-bcd5-994625987602
+
+	/// Parcela das ocorrências que cai em cada estação
+	measure 'Participação da estação %' = DIVIDE([Ocorrências], CALCULATE([Ocorrências], REMOVEFILTERS(dEstacoes)))
+		formatString: 0.0%
+		displayFolder: Estações
+		lineageTag: a72ee923-b8c7-58f3-b959-104465b247f0
+
+	measure 'Participação nas mortes %' = DIVIDE([Mortes], CALCULATE([Mortes], REMOVEFILTERS(dEstacoes)))
+		formatString: 0.0%
+		displayFolder: Estações
+		lineageTag: e35ff506-a618-56d0-9cca-11aa7b6879e0
+
+	measure 'Estação com mais ocorrências' = ```
+			VAR Lider =
+			    TOPN(1, VALUES(dEstacoes[Estação]), [Ocorrências], DESC)
+			RETURN
+			    MAXX(Lider, dEstacoes[Estação])
+			```
+		displayFolder: Estações
+		lineageTag: 4b316c77-9887-5949-8bc1-2e77c6b7b61f
+
+	measure 'Estação mais letal' = ```
+			VAR Lider =
+			    TOPN(1, VALUES(dEstacoes[Estação]), [Mortes], DESC)
+			RETURN
+			    MAXX(Lider, dEstacoes[Estação])
+			```
+		displayFolder: Estações
+		lineageTag: 34ac842e-3050-5d23-91e7-2fd76155fab2
+
+	measure 'Anos no período' = DISTINCTCOUNT(fDesastres[Ano])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: eff06db6-1bb4-5fd7-bb96-805503eaf699
+
+	measure 'Ocorrências por ano' = DIVIDE([Ocorrências], [Anos no período])
+		formatString: #,0
+		displayFolder: Totais
+		lineageTag: b72a2a90-2bbf-5a75-abd1-1239354a6ce1
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f565a0dc-afd1-5af8-8820-52172c4d5ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ```
+				{0}
+				```
+
+	annotation PBI_Id = cbce035c274654ecbeb40109a9e0e293

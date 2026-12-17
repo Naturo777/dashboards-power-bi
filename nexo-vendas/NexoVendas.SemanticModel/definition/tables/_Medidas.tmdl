@@ -1,0 +1,172 @@
+table _Medidas
+	lineageTag: 14d08697-e412-5c45-aea3-02ed8852b8e5
+
+	measure Receita = CALCULATE(SUMX(fVendas, fVendas[Quantidade] * fVendas[Preço unitário]), fPedidos[Status] <> "Cancelado")
+		formatString: \R\$ #,0.00
+		displayFolder: Vendas
+		lineageTag: 90f66deb-9613-5734-8e92-a4ebbfe0696e
+
+	/// Custo da mercadoria vendida
+	measure CMV = CALCULATE(SUMX(fVendas, fVendas[Quantidade] * fVendas[Custo unitário]), fPedidos[Status] <> "Cancelado")
+		formatString: \R\$ #,0.00
+		displayFolder: Vendas
+		lineageTag: d538e2fc-6f34-5827-a9c4-d9acfbe62298
+
+	measure 'Lucro bruto' = [Receita] - [CMV]
+		formatString: \R\$ #,0.00
+		displayFolder: Vendas
+		lineageTag: 6781c175-034d-5301-ab51-6ba31781fd34
+
+	measure 'Margem bruta %' = DIVIDE([Lucro bruto], [Receita])
+		formatString: 0.0%
+		displayFolder: Vendas
+		lineageTag: 3d0d702e-8dca-5fbd-b303-05b75851c180
+
+	measure Pedidos = CALCULATE(COUNTROWS(fPedidos), fPedidos[Status] <> "Cancelado")
+		formatString: #,0
+		displayFolder: Vendas
+		lineageTag: 9669d238-7c46-5186-aa85-f02f82ed29a7
+
+	measure 'Ticket médio' = DIVIDE([Receita], [Pedidos])
+		formatString: \R\$ #,0.00
+		displayFolder: Vendas
+		lineageTag: c0ece92a-fd0a-5117-b07c-92de6013a7c6
+
+	measure 'Unidades vendidas' = CALCULATE(SUM(fVendas[Quantidade]), fPedidos[Status] <> "Cancelado")
+		formatString: #,0
+		displayFolder: Vendas
+		lineageTag: 8d7f27f9-381b-5865-bdbc-deee8a3a4f7a
+
+	measure 'Receita mês anterior' = CALCULATE([Receita], DATEADD(dCalendario[Data], -1, MONTH))
+		formatString: \R\$ #,0.00
+		displayFolder: Vendas
+		lineageTag: ba0dbe3f-a15a-50a4-93e8-8fad0836f73f
+
+	measure 'Variação mensal %' = ```
+			VAR Atual = [Receita]
+			VAR Anterior = [Receita mês anterior]
+			RETURN IF(NOT ISBLANK(Anterior), DIVIDE(Atual - Anterior, Anterior))
+			```
+		formatString: 0.0%
+		displayFolder: Vendas
+		lineageTag: 96ece7c7-12cf-5d45-b15d-db246b4e671b
+
+	measure 'Receita acumulada no ano' = TOTALYTD([Receita], dCalendario[Data])
+		formatString: \R\$ #,0.00
+		displayFolder: Vendas
+		lineageTag: f540bd55-92d3-5f99-b1c2-8dbffa98bf49
+
+	measure 'Participação na receita %' = DIVIDE([Receita], CALCULATE([Receita], ALL(dProdutos)))
+		formatString: 0.0%
+		displayFolder: Vendas
+		lineageTag: cedb4307-7db7-5f53-9b56-bce98ff38760
+
+	measure 'Frete cobrado' = CALCULATE(SUM(fPedidos[Frete]), fPedidos[Status] <> "Cancelado")
+		formatString: \R\$ #,0.00
+		displayFolder: Finanças
+		lineageTag: c82433bd-3f83-57e7-a1c8-38e7a99826df
+
+	measure 'Custo do frete' = CALCULATE(SUM(fPedidos[Custo do frete]), fPedidos[Status] <> "Cancelado")
+		formatString: \R\$ #,0.00
+		displayFolder: Finanças
+		lineageTag: 1204ebb7-57ca-5a76-9f80-946e91fb2292
+
+	measure 'Despesas operacionais' = SUM(fDespesas[Valor])
+		formatString: \R\$ #,0.00
+		displayFolder: Finanças
+		lineageTag: 063b055c-18a5-53cb-819c-6522ecaa18a5
+
+	/// Lucro bruto + frete cobrado - custo do frete - despesas operacionais
+	measure 'Resultado líquido' = [Lucro bruto] + [Frete cobrado] - [Custo do frete] - [Despesas operacionais]
+		formatString: \R\$ #,0.00
+		displayFolder: Finanças
+		lineageTag: 42c301a4-11e8-525f-bc3c-9e625c3f12c2
+
+	measure 'Margem líquida %' = DIVIDE([Resultado líquido], [Receita])
+		formatString: 0.0%
+		displayFolder: Finanças
+		lineageTag: 903afc89-a80f-5c44-99d0-51def4e29b1a
+
+	measure 'Taxa de cancelamento %' = ```
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fPedidos), fPedidos[Status] = "Cancelado"),
+			    COUNTROWS(fPedidos)
+			)
+			```
+		formatString: 0.0%
+		displayFolder: Operação
+		lineageTag: cf3b6339-8169-57ae-a73d-25722be25ca4
+
+	measure 'Entregas no prazo %' = ```
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fPedidos), fPedidos[Entregue no prazo] = "Sim"),
+			    CALCULATE(COUNTROWS(fPedidos), fPedidos[Entregue no prazo] IN {"Sim", "Não"})
+			)
+			```
+		formatString: 0.0%
+		displayFolder: Operação
+		lineageTag: f382471f-49f9-5f62-bd1b-11081b676347
+
+	measure 'Prazo médio de entrega (dias)' = ```
+			AVERAGEX(
+			    FILTER(fPedidos, NOT ISBLANK(fPedidos[Entregue em])),
+			    DATEDIFF(fPedidos[Data], fPedidos[Entregue em], DAY)
+			)
+			```
+		formatString: 0.0
+		displayFolder: Operação
+		lineageTag: b49eeba1-b5d7-5d0c-8bcf-d4176d056d91
+
+	measure 'Nota média' = AVERAGE(fAvaliacoes[Nota])
+		formatString: 0.0
+		displayFolder: Operação
+		lineageTag: cce664c5-fc47-5e92-9448-ef8504694e42
+
+	measure 'Estoque atual (un.)' = SUM(dProdutos[Estoque atual])
+		formatString: #,0
+		displayFolder: Estoque
+		lineageTag: a1519482-07b4-52af-80ef-e87b1f899589
+
+	measure 'Produtos abaixo do mínimo' = ```
+			COUNTROWS(
+			    FILTER(dProdutos, dProdutos[Estoque atual] < dProdutos[Estoque mínimo])
+			)
+			```
+		formatString: #,0
+		displayFolder: Estoque
+		lineageTag: 3559ffc2-27f8-5a10-83c6-de1aff53d1b5
+
+	measure 'Falta para o mínimo (un.)' = ```
+			SUMX(
+			    dProdutos,
+			    MAX(0, dProdutos[Estoque mínimo] - dProdutos[Estoque atual])
+			)
+			```
+		formatString: #,0
+		displayFolder: Estoque
+		lineageTag: 04bcbe05-9512-5886-9587-4b2b09ef9242
+
+	/// Unidades vendidas no período divididas pelo estoque atual
+	measure 'Giro de estoque' = DIVIDE([Unidades vendidas], [Estoque atual (un.)])
+		formatString: 0.0
+		displayFolder: Estoque
+		lineageTag: 6a657675-2dc8-5e9a-ac5f-795f973aff49
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f565a0dc-afd1-5af8-8820-52172c4d5ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ```
+				{0}
+				```
+
+	annotation PBI_Id = cbce035c274654ecbeb40109a9e0e293

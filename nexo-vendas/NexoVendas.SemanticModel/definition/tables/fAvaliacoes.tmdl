@@ -1,0 +1,47 @@
+table fAvaliacoes
+	lineageTag: 18a374bb-4dbb-5762-abbd-5df615f8acfd
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 287caaf8-ad1c-50cb-93cc-69199445d41e
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProdutoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b3c9952-184a-5d0f-b36a-2d245ef3f74c
+		summarizeBy: none
+		sourceColumn: ProdutoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nota
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d8171d-7fa0-5ff2-98ef-d1a43c9daf85
+		summarizeBy: none
+		sourceColumn: Nota
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAvaliacoes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "avaliacoes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"data", "produto_id", "nota"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"data", type date}, {"produto_id", Int64.Type}, {"nota", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"data", "Data"}, {"produto_id", "ProdutoID"}, {"nota", "Nota"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

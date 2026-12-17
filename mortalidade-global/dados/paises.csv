@@ -1,0 +1,184 @@
+pais_id,iso3,pais,regiao,renda,ordem_renda
+0,AFG,Afeganistão,Oriente Médio e Norte da África,Renda baixa,1
+1,AGO,Angola,África Subsaariana,Renda média-baixa,2
+2,ALB,Albânia,Europa e Ásia Central,Renda média-alta,3
+3,ARE,Emirados Árabes Unidos,Oriente Médio e Norte da África,Renda alta,4
+4,ARG,Argentina,América Latina e Caribe,Renda média-alta,3
+5,ARM,Armênia,Europa e Ásia Central,Renda média-alta,3
+6,ATG,Antígua e Barbuda,América Latina e Caribe,Renda alta,4
+7,AUS,Austrália,Leste da Ásia e Pacífico,Renda alta,4
+8,AUT,Áustria,Europa e Ásia Central,Renda alta,4
+9,AZE,Azerbaijão,Europa e Ásia Central,Renda média-alta,3
+10,BDI,Burundi,África Subsaariana,Renda baixa,1
+11,BEL,Bélgica,Europa e Ásia Central,Renda alta,4
+12,BEN,Benin,África Subsaariana,Renda média-baixa,2
+13,BFA,Burquina Faso,África Subsaariana,Renda baixa,1
+14,BGD,Bangladesh,Sul da Ásia,Renda média-baixa,2
+15,BGR,Bulgária,Europa e Ásia Central,Renda alta,4
+16,BHR,Barein,Oriente Médio e Norte da África,Renda alta,4
+17,BHS,Bahamas,América Latina e Caribe,Renda alta,4
+18,BIH,Bósnia e Herzegovina,Europa e Ásia Central,Renda média-alta,3
+19,BLR,Bielorrússia,Europa e Ásia Central,Renda média-alta,3
+20,BLZ,Belize,América Latina e Caribe,Renda média-alta,3
+21,BOL,Bolívia,América Latina e Caribe,Renda média-baixa,2
+22,BRA,Brasil,América Latina e Caribe,Renda média-alta,3
+23,BRB,Barbados,América Latina e Caribe,Renda alta,4
+24,BRN,Brunei,Leste da Ásia e Pacífico,Renda alta,4
+25,BTN,Butão,Sul da Ásia,Renda média-baixa,2
+26,BWA,Botsuana,África Subsaariana,Renda média-alta,3
+27,CAF,República Centro-Africana,África Subsaariana,Renda baixa,1
+28,CAN,Canadá,América do Norte,Renda alta,4
+29,CHE,Suíça,Europa e Ásia Central,Renda alta,4
+30,CHL,Chile,América Latina e Caribe,Renda alta,4
+31,CHN,China,Leste da Ásia e Pacífico,Renda média-alta,3
+32,CIV,Costa do Marfim,África Subsaariana,Renda média-baixa,2
+33,CMR,Camarões,África Subsaariana,Renda média-baixa,2
+34,COD,Congo - Kinshasa,África Subsaariana,Renda baixa,1
+35,COG,República do Congo,África Subsaariana,Renda média-baixa,2
+36,COL,Colômbia,América Latina e Caribe,Renda média-alta,3
+37,COM,Comores,África Subsaariana,Renda média-baixa,2
+38,CPV,Cabo Verde,África Subsaariana,Renda média-alta,3
+39,CRI,Costa Rica,América Latina e Caribe,Renda alta,4
+40,CUB,Cuba,América Latina e Caribe,Renda média-alta,3
+41,CYP,Chipre,Europa e Ásia Central,Renda alta,4
+42,CZE,Tchéquia,Europa e Ásia Central,Renda alta,4
+43,DEU,Alemanha,Europa e Ásia Central,Renda alta,4
+44,DJI,Djibuti,Oriente Médio e Norte da África,Renda média-baixa,2
+45,DNK,Dinamarca,Europa e Ásia Central,Renda alta,4
+46,DOM,República Dominicana,América Latina e Caribe,Renda média-alta,3
+47,DZA,Argélia,Oriente Médio e Norte da África,Renda média-alta,3
+48,ECU,Equador,América Latina e Caribe,Renda média-alta,3
+49,EGY,Egito,Oriente Médio e Norte da África,Renda média-baixa,2
+50,ERI,Eritreia,África Subsaariana,Renda baixa,1
+51,ESP,Espanha,Europa e Ásia Central,Renda alta,4
+52,EST,Estônia,Europa e Ásia Central,Renda alta,4
+53,ETH,Etiópia,África Subsaariana,Renda baixa,1
+54,FIN,Finlândia,Europa e Ásia Central,Renda alta,4
+55,FJI,Fiji,Leste da Ásia e Pacífico,Renda média-alta,3
+56,FRA,França,Europa e Ásia Central,Renda alta,4
+57,FSM,Micronésia,Leste da Ásia e Pacífico,Renda média-alta,3
+58,GAB,Gabão,África Subsaariana,Renda média-alta,3
+59,GBR,Reino Unido,Europa e Ásia Central,Renda alta,4
+60,GEO,Geórgia,Europa e Ásia Central,Renda média-alta,3
+61,GHA,Gana,África Subsaariana,Renda média-baixa,2
+62,GIN,Guiné,África Subsaariana,Renda média-baixa,2
+63,GMB,Gâmbia,África Subsaariana,Renda baixa,1
+64,GNB,Guiné-Bissau,África Subsaariana,Renda baixa,1
+65,GNQ,Guiné Equatorial,África Subsaariana,Renda média-alta,3
+66,GRC,Grécia,Europa e Ásia Central,Renda alta,4
+67,GRD,Granada,América Latina e Caribe,Renda média-alta,3
+68,GTM,Guatemala,América Latina e Caribe,Renda média-alta,3
+69,GUY,Guiana,América Latina e Caribe,Renda alta,4
+70,HND,Honduras,América Latina e Caribe,Renda média-baixa,2
+71,HRV,Croácia,Europa e Ásia Central,Renda alta,4
+72,HTI,Haiti,América Latina e Caribe,Renda média-baixa,2
+73,HUN,Hungria,Europa e Ásia Central,Renda alta,4
+74,IDN,Indonésia,Leste da Ásia e Pacífico,Renda média-alta,3
+75,IND,Índia,Sul da Ásia,Renda média-baixa,2
+76,IRL,Irlanda,Europa e Ásia Central,Renda alta,4
+77,IRN,Irã,Oriente Médio e Norte da África,Renda média-alta,3
+78,IRQ,Iraque,Oriente Médio e Norte da África,Renda média-alta,3
+79,ISL,Islândia,Europa e Ásia Central,Renda alta,4
+80,ISR,Israel,Oriente Médio e Norte da África,Renda alta,4
+81,ITA,Itália,Europa e Ásia Central,Renda alta,4
+82,JAM,Jamaica,América Latina e Caribe,Renda média-alta,3
+83,JOR,Jordânia,Oriente Médio e Norte da África,Renda média-alta,3
+84,JPN,Japão,Leste da Ásia e Pacífico,Renda alta,4
+85,KAZ,Cazaquistão,Europa e Ásia Central,Renda média-alta,3
+86,KEN,Quênia,África Subsaariana,Renda média-baixa,2
+87,KGZ,Quirguistão,Europa e Ásia Central,Renda média-baixa,2
+88,KHM,Camboja,Leste da Ásia e Pacífico,Renda média-baixa,2
+89,KIR,Quiribati,Leste da Ásia e Pacífico,Renda média-baixa,2
+90,KOR,Coreia do Sul,Leste da Ásia e Pacífico,Renda alta,4
+91,KWT,Kuwait,Oriente Médio e Norte da África,Renda alta,4
+92,LAO,Laos,Leste da Ásia e Pacífico,Renda média-baixa,2
+93,LBN,Líbano,Oriente Médio e Norte da África,Renda média-baixa,2
+94,LBR,Libéria,África Subsaariana,Renda baixa,1
+95,LBY,Líbia,Oriente Médio e Norte da África,Renda média-alta,3
+96,LCA,Santa Lúcia,América Latina e Caribe,Renda média-alta,3
+97,LKA,Sri Lanka,Sul da Ásia,Renda média-alta,3
+98,LSO,Lesoto,África Subsaariana,Renda média-baixa,2
+99,LTU,Lituânia,Europa e Ásia Central,Renda alta,4
+100,LUX,Luxemburgo,Europa e Ásia Central,Renda alta,4
+101,LVA,Letônia,Europa e Ásia Central,Renda alta,4
+102,MAR,Marrocos,Oriente Médio e Norte da África,Renda média-baixa,2
+103,MDA,Moldávia,Europa e Ásia Central,Renda média-alta,3
+104,MDG,Madagascar,África Subsaariana,Renda baixa,1
+105,MDV,Maldivas,Sul da Ásia,Renda média-alta,3
+106,MEX,México,América Latina e Caribe,Renda média-alta,3
+107,MKD,Macedônia do Norte,Europa e Ásia Central,Renda média-alta,3
+108,MLI,Mali,África Subsaariana,Renda baixa,1
+109,MLT,Malta,Oriente Médio e Norte da África,Renda alta,4
+110,MMR,Mianmar (Birmânia),Leste da Ásia e Pacífico,Renda média-baixa,2
+111,MNE,Montenegro,Europa e Ásia Central,Renda média-alta,3
+112,MNG,Mongólia,Leste da Ásia e Pacífico,Renda média-alta,3
+113,MOZ,Moçambique,África Subsaariana,Renda baixa,1
+114,MRT,Mauritânia,África Subsaariana,Renda média-baixa,2
+115,MUS,Maurício,África Subsaariana,Renda média-alta,3
+116,MWI,Malaui,África Subsaariana,Renda baixa,1
+117,MYS,Malásia,Leste da Ásia e Pacífico,Renda média-alta,3
+118,NAM,Namíbia,África Subsaariana,Renda média-baixa,2
+119,NER,Níger,África Subsaariana,Renda baixa,1
+120,NGA,Nigéria,África Subsaariana,Renda média-baixa,2
+121,NIC,Nicarágua,América Latina e Caribe,Renda média-baixa,2
+122,NLD,Países Baixos,Europa e Ásia Central,Renda alta,4
+123,NOR,Noruega,Europa e Ásia Central,Renda alta,4
+124,NPL,Nepal,Sul da Ásia,Renda média-baixa,2
+125,NZL,Nova Zelândia,Leste da Ásia e Pacífico,Renda alta,4
+126,OMN,Omã,Oriente Médio e Norte da África,Renda alta,4
+127,PAK,Paquistão,Oriente Médio e Norte da África,Renda média-baixa,2
+128,PAN,Panamá,América Latina e Caribe,Renda alta,4
+129,PER,Peru,América Latina e Caribe,Renda média-alta,3
+130,PHL,Filipinas,Leste da Ásia e Pacífico,Renda média-alta,3
+131,PNG,Papua-Nova Guiné,Leste da Ásia e Pacífico,Renda média-baixa,2
+132,POL,Polônia,Europa e Ásia Central,Renda alta,4
+133,PRK,Coreia do Norte,Leste da Ásia e Pacífico,Renda baixa,1
+134,PRT,Portugal,Europa e Ásia Central,Renda alta,4
+135,PRY,Paraguai,América Latina e Caribe,Renda média-alta,3
+136,QAT,Catar,Oriente Médio e Norte da África,Renda alta,4
+137,ROU,Romênia,Europa e Ásia Central,Renda alta,4
+138,RUS,Rússia,Europa e Ásia Central,Renda alta,4
+139,RWA,Ruanda,África Subsaariana,Renda baixa,1
+140,SAU,Arábia Saudita,Oriente Médio e Norte da África,Renda alta,4
+141,SDN,Sudão,África Subsaariana,Renda baixa,1
+142,SEN,Senegal,África Subsaariana,Renda média-baixa,2
+143,SGP,Singapura,Leste da Ásia e Pacífico,Renda alta,4
+144,SLB,Ilhas Salomão,Leste da Ásia e Pacífico,Renda média-baixa,2
+145,SLE,Serra Leoa,África Subsaariana,Renda baixa,1
+146,SLV,El Salvador,América Latina e Caribe,Renda média-alta,3
+147,SOM,Somália,África Subsaariana,Renda baixa,1
+148,SRB,Sérvia,Europa e Ásia Central,Renda média-alta,3
+149,SSD,Sudão do Sul,África Subsaariana,Renda baixa,1
+150,STP,São Tomé e Príncipe,África Subsaariana,Renda média-baixa,2
+151,SUR,Suriname,América Latina e Caribe,Renda média-alta,3
+152,SVK,Eslováquia,Europa e Ásia Central,Renda alta,4
+153,SVN,Eslovênia,Europa e Ásia Central,Renda alta,4
+154,SWE,Suécia,Europa e Ásia Central,Renda alta,4
+155,SWZ,Essuatíni,África Subsaariana,Renda média-baixa,2
+156,SYC,Seicheles,África Subsaariana,Renda alta,4
+157,SYR,Síria,Oriente Médio e Norte da África,Renda baixa,1
+158,TCD,Chade,África Subsaariana,Renda baixa,1
+159,TGO,Togo,África Subsaariana,Renda média-baixa,2
+160,THA,Tailândia,Leste da Ásia e Pacífico,Renda média-alta,3
+161,TJK,Tadjiquistão,Europa e Ásia Central,Renda média-baixa,2
+162,TKM,Turcomenistão,Europa e Ásia Central,Renda média-alta,3
+163,TLS,Timor-Leste,Leste da Ásia e Pacífico,Renda média-baixa,2
+164,TON,Tonga,Leste da Ásia e Pacífico,Renda média-alta,3
+165,TTO,Trinidad e Tobago,América Latina e Caribe,Renda alta,4
+166,TUN,Tunísia,Oriente Médio e Norte da África,Renda média-baixa,2
+167,TUR,Turquia,Europa e Ásia Central,Renda média-alta,3
+168,TZA,Tanzânia,África Subsaariana,Renda média-baixa,2
+169,UGA,Uganda,África Subsaariana,Renda baixa,1
+170,UKR,Ucrânia,Europa e Ásia Central,Renda média-alta,3
+171,URY,Uruguai,América Latina e Caribe,Renda alta,4
+172,USA,Estados Unidos,América do Norte,Renda alta,4
+173,UZB,Uzbequistão,Europa e Ásia Central,Renda média-baixa,2
+174,VCT,São Vicente e Granadinas,América Latina e Caribe,Renda média-alta,3
+175,VEN,Venezuela,América Latina e Caribe,Renda média-baixa,2
+176,VNM,Vietnã,Leste da Ásia e Pacífico,Renda média-alta,3
+177,VUT,Vanuatu,Leste da Ásia e Pacífico,Renda média-baixa,2
+178,WSM,Samoa,Leste da Ásia e Pacífico,Renda média-alta,3
+179,YEM,Iêmen,Oriente Médio e Norte da África,Renda baixa,1
+180,ZAF,África do Sul,África Subsaariana,Renda média-alta,3
+181,ZMB,Zâmbia,África Subsaariana,Renda média-baixa,2
+182,ZWE,Zimbábue,África Subsaariana,Renda média-baixa,2

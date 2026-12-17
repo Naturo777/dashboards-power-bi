@@ -1,0 +1,11 @@
+relationship 6955e99d-e95a-514f-be52-aa8f2ae2d496
+	fromColumn: fDesastres.UF
+	toColumn: dEstados.UF
+
+relationship 3da1cbd8-dedc-5d1e-9ee6-b0f862dab6f2
+	fromColumn: fDesastres.Tipo
+	toColumn: dTipos.Tipo
+
+relationship beeadeb3-7fc6-58bc-aaa9-140d10fa0d12
+	fromColumn: fDesastres.'Estação'
+	toColumn: dEstacoes.'Estação'

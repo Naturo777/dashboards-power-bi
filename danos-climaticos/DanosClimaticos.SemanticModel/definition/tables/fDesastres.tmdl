@@ -1,0 +1,123 @@
+table fDesastres
+	lineageTag: 603eb8b6-4205-5bd3-990e-d6073566aff2
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a66a3b5-09ec-5fc5-b94f-77a39901f349
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estação'
+		dataType: string
+		lineageTag: 0837e806-2ac5-5fb9-9947-d4f878209a9d
+		summarizeBy: none
+		sourceColumn: Estação
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 7fdbf0c8-83f5-51a1-96ce-9f2d839d0cd3
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: bc16ca26-f26c-5e63-ab8a-e9996b0d3129
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ocorrências'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c3dd356-e005-54c5-bfd6-167073472004
+		summarizeBy: sum
+		sourceColumn: Ocorrências
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mortos
+		dataType: int64
+		formatString: 0
+		lineageTag: 621a941b-f673-5b8d-8ae8-a98a6b9e1d01
+		summarizeBy: sum
+		sourceColumn: Mortos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Feridos
+		dataType: int64
+		formatString: 0
+		lineageTag: 05753e4b-3d3e-5318-a74d-7869da6bccc3
+		summarizeBy: sum
+		sourceColumn: Feridos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desabrigados
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c6dfdf7-9363-5f44-afda-6276db481876
+		summarizeBy: sum
+		sourceColumn: Desabrigados
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desalojados
+		dataType: int64
+		formatString: 0
+		lineageTag: e32e7a8c-f42b-52d2-87e0-6ff6ba67a0cb
+		summarizeBy: sum
+		sourceColumn: Desalojados
+
+		annotation SummarizationSetBy = Automatic
+
+	column Afetados
+		dataType: int64
+		formatString: 0
+		lineageTag: a9020cb0-42f0-542e-837e-af024bb75d78
+		summarizeBy: sum
+		sourceColumn: Afetados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Danos econômicos'
+		dataType: double
+		formatString: \R\$ #,0
+		lineageTag: 0ff6a04b-8b7d-57f5-823a-fa74243bbc3d
+		summarizeBy: sum
+		sourceColumn: Danos econômicos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desabrigados e desalojados'
+		dataType: int64
+		formatString: 0
+		lineageTag: 16387bd8-a274-5b10-b271-d611b16f8dac
+		summarizeBy: sum
+		sourceColumn: Desabrigados e desalojados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fDesastres = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "desastres.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"ano", "estacao", "uf", "tipo", "ocorrencias", "mortos", "feridos", "desabrigados", "desalojados", "afetados", "danos_economicos", "desabrigados_desalojados"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"ano", Int64.Type}, {"estacao", type text}, {"uf", type text}, {"tipo", type text}, {"ocorrencias", Int64.Type}, {"mortos", Int64.Type}, {"feridos", Int64.Type}, {"desabrigados", Int64.Type}, {"desalojados", Int64.Type}, {"afetados", Int64.Type}, {"danos_economicos", type number}, {"desabrigados_desalojados", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"ano", "Ano"}, {"estacao", "Estação"}, {"uf", "UF"}, {"tipo", "Tipo"}, {"ocorrencias", "Ocorrências"}, {"mortos", "Mortos"}, {"feridos", "Feridos"}, {"desabrigados", "Desabrigados"}, {"desalojados", "Desalojados"}, {"afetados", "Afetados"}, {"danos_economicos", "Danos econômicos"}, {"desabrigados_desalojados", "Desabrigados e desalojados"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

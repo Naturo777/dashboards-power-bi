@@ -1,0 +1,88 @@
+table fEventosExtremos
+	lineageTag: f2d3fc59-e867-559b-8ec8-9320b4e4f639
+
+	column Data
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 11bce8e9-a4ff-5aa6-9636-12735126bd5c
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Município'
+		dataType: string
+		lineageTag: 813e487b-950d-5467-a846-e2e9e82732c5
+		summarizeBy: none
+		sourceColumn: Município
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 5f84cd74-8141-510b-abc0-9f57c06221b8
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 59eb9073-3ada-560d-9040-9b62b41d3eb6
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estação'
+		dataType: string
+		lineageTag: e3aaa8eb-cf87-564c-8d73-f67445ed84ec
+		summarizeBy: none
+		sourceColumn: Estação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mortos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 017cbc09-f327-50d7-ad81-a2125a9d8341
+		summarizeBy: none
+		sourceColumn: Mortos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desabrigados e desalojados'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 94a12418-b23e-5506-94ba-8e89a8716f98
+		summarizeBy: none
+		sourceColumn: Desabrigados e desalojados
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Danos econômicos'
+		dataType: double
+		formatString: \R\$ #,0
+		lineageTag: f5dfacb1-72ee-5adf-aaa8-6b2294f2d7f6
+		summarizeBy: none
+		sourceColumn: Danos econômicos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fEventosExtremos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "eventos_extremos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"data", "municipio", "uf", "tipo", "estacao", "mortos", "desabrigados_desalojados", "danos_economicos"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"data", type date}, {"municipio", type text}, {"uf", type text}, {"tipo", type text}, {"estacao", type text}, {"mortos", Int64.Type}, {"desabrigados_desalojados", Int64.Type}, {"danos_economicos", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"data", "Data"}, {"municipio", "Município"}, {"uf", "UF"}, {"tipo", "Tipo"}, {"estacao", "Estação"}, {"mortos", "Mortos"}, {"desabrigados_desalojados", "Desabrigados e desalojados"}, {"danos_economicos", "Danos econômicos"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

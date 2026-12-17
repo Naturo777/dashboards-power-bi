@@ -1,0 +1,188 @@
+table dFuncionarios
+	lineageTag: 21a86a31-4b16-5157-bcad-814a28f8e0a4
+
+	column 'Matrícula'
+		dataType: string
+		lineageTag: fa45872f-ac9e-5dcd-9681-41c298706ffb
+		summarizeBy: none
+		sourceColumn: Matrícula
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento
+		dataType: string
+		lineageTag: baef6f73-5877-51f6-99de-fd6e7a0fb94e
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cargo
+		dataType: string
+		lineageTag: fb4716ef-200b-5aab-9294-763a841a861e
+		summarizeBy: none
+		sourceColumn: Cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nível'
+		dataType: string
+		lineageTag: 99d11326-9c06-502d-a38a-7e80fb4380e3
+		summarizeBy: none
+		sourceColumn: Nível
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gênero'
+		dataType: string
+		lineageTag: dac6c445-a334-5264-870c-a52b67f119d0
+		summarizeBy: none
+		sourceColumn: Gênero
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de nascimento'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 77f81e9d-cbcf-58c2-9c3d-b84502bd551d
+		summarizeBy: none
+		sourceColumn: Data de nascimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de admissão'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 12d6b02b-8693-5954-a9c2-b8ba3eff8ae8
+		summarizeBy: none
+		sourceColumn: Data de admissão
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de desligamento'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: af77e441-b7e9-5945-a37e-9e8d662ea5af
+		summarizeBy: none
+		sourceColumn: Data de desligamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tipo de desligamento'
+		dataType: string
+		lineageTag: 1cfdcf8f-ec80-5be2-bf0e-02466808100e
+		summarizeBy: none
+		sourceColumn: Tipo de desligamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Motivo do desligamento'
+		dataType: string
+		lineageTag: 27a2da92-023d-5a04-97b9-140d4dd8581e
+		summarizeBy: none
+		sourceColumn: Motivo do desligamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 18e9270c-7403-5d29-98fe-fd4f509754c0
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modalidade
+		dataType: string
+		lineageTag: bca04cf8-35d6-5259-97ff-0743c964e8ec
+		summarizeBy: none
+		sourceColumn: Modalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salário'
+		dataType: double
+		formatString: \R\$ #,0
+		lineageTag: 23212b8f-8153-5fbc-ae20-2ac867a08265
+		summarizeBy: none
+		sourceColumn: Salário
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avaliação de desempenho'
+		dataType: int64
+		formatString: 0
+		lineageTag: 356a3f92-837b-5f04-bf6d-1cce109c63d3
+		summarizeBy: none
+		sourceColumn: Avaliação de desempenho
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação'
+		dataType: string
+		lineageTag: 329b73a7-00f7-5c1a-a2bb-87884d787373
+		summarizeBy: none
+		sourceColumn: Situação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idade
+		dataType: int64
+		formatString: 0
+		lineageTag: 91aeb0fc-7c8d-521d-b9f2-768ffa17d51a
+		summarizeBy: none
+		sourceColumn: Idade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa etária'
+		dataType: string
+		lineageTag: 1163bb2f-6730-578a-82fd-5523cd81bb6b
+		summarizeBy: none
+		sourceColumn: Faixa etária
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tempo de casa (meses)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7654f3ea-703a-545d-a9df-74c7a5016fe1
+		summarizeBy: none
+		sourceColumn: Tempo de casa (meses)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Faixa de tempo de casa'
+		dataType: string
+		lineageTag: f481a9b6-9d9b-5168-b3fd-08a93854b8c9
+		summarizeBy: none
+		sourceColumn: Faixa de tempo de casa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dFuncionarios = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "funcionarios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"matricula", "departamento", "cargo", "nivel", "genero", "data_nascimento", "data_admissao", "data_desligamento", "tipo_desligamento", "motivo_desligamento", "unidade", "modalidade", "salario", "avaliacao"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"matricula", type text}, {"departamento", type text}, {"cargo", type text}, {"nivel", type text}, {"genero", type text}, {"data_nascimento", type date}, {"data_admissao", type date}, {"data_desligamento", type date}, {"tipo_desligamento", type text}, {"motivo_desligamento", type text}, {"unidade", type text}, {"modalidade", type text}, {"salario", type number}, {"avaliacao", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"matricula", "Matrícula"}, {"departamento", "Departamento"}, {"cargo", "Cargo"}, {"nivel", "Nível"}, {"genero", "Gênero"}, {"data_nascimento", "Data de nascimento"}, {"data_admissao", "Data de admissão"}, {"data_desligamento", "Data de desligamento"}, {"tipo_desligamento", "Tipo de desligamento"}, {"motivo_desligamento", "Motivo do desligamento"}, {"unidade", "Unidade"}, {"modalidade", "Modalidade"}, {"salario", "Salário"}, {"avaliacao", "Avaliação de desempenho"}}),
+				    Referencia = #date(2026, 11, 30),
+				    Situacao = Table.AddColumn(Renomeadas, "Situação", each if [Data de desligamento] = null then "Ativo" else "Desligado", type text),
+				    Idade = Table.AddColumn(Situacao, "Idade", each Number.RoundDown(Duration.Days((if [Data de desligamento] = null then Referencia else [Data de desligamento]) - [Data de nascimento]) / 365.25), Int64.Type),
+				    FaixaEtaria = Table.AddColumn(Idade, "Faixa etária", each if [Idade] < 25 then "18 a 24 anos" else if [Idade] < 35 then "25 a 34 anos" else if [Idade] < 45 then "35 a 44 anos" else "45 anos ou mais", type text),
+				    Casa = Table.AddColumn(FaixaEtaria, "Tempo de casa (meses)", each Number.RoundDown(Duration.Days((if [Data de desligamento] = null then Referencia else [Data de desligamento]) - [Data de admissão]) / 30.4), Int64.Type),
+				    FaixaCasa = Table.AddColumn(Casa, "Faixa de tempo de casa", each if [#"Tempo de casa (meses)"] < 12 then "1. Menos de 1 ano" else if [#"Tempo de casa (meses)"] < 24 then "2. 1 a 2 anos" else if [#"Tempo de casa (meses)"] < 60 then "3. 2 a 5 anos" else "4. 5 anos ou mais", type text)
+				in
+				    FaixaCasa
+
+	annotation PBI_ResultType = Table

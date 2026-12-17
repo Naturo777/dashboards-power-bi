@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DanosClimaticos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5931dcda-4551-5eb7-b950-b9e9fcaf8071"
+  }
+}

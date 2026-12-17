@@ -1,0 +1,41 @@
+{
+  "name": "Economia brasileira",
+  "dataColors": [
+    "#1B64BE",
+    "#F47230",
+    "#00B894",
+    "#F2A600",
+    "#EE7FAC",
+    "#008A17",
+    "#6A4CE2",
+    "#EC4647"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1D22",
+  "tableAccent": "#1B64BE",
+  "good": "#1A7F37",
+  "neutral": "#8A8F99",
+  "bad": "#C62828",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Georgia",
+      "color": "#1B1D22"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Georgia",
+      "color": "#1B1D22"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Georgia",
+      "color": "#1B1D22"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B606B"
+    }
+  }
+}

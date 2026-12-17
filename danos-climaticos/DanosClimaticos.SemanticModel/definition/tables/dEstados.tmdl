@@ -1,0 +1,34 @@
+table dEstados
+	lineageTag: c41c0a04-63a5-5ba0-bd3a-63cc28fd9557
+
+	column UF
+		dataType: string
+		lineageTag: c40ca3a0-3a31-52c1-aeda-009b36765e86
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Região'
+		dataType: string
+		lineageTag: 59bebaa9-d160-5697-89bf-5a36134d39d0
+		summarizeBy: none
+		sourceColumn: Região
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dEstados = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "estados.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"uf", "regiao"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"uf", type text}, {"regiao", type text}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"uf", "UF"}, {"regiao", "Região"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

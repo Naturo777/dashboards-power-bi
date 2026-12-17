@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AcidentesRodovias"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "96fd5c46-8d49-55a3-b4f0-21dab66c6343"
+  }
+}

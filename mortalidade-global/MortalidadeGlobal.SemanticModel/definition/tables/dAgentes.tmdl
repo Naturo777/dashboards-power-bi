@@ -1,0 +1,54 @@
+table dAgentes
+	lineageTag: 7529ee8f-67c9-5729-a244-15f9929f0bca
+
+	column AgenteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 125ab5be-1777-5be5-9f3a-a84283c335b9
+		summarizeBy: none
+		sourceColumn: AgenteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agente
+		dataType: string
+		lineageTag: b7b5d6b7-31e3-587e-95aa-8df49f86cab0
+		summarizeBy: none
+		sourceColumn: Agente
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo de doenças'
+		dataType: string
+		lineageTag: f376b7a8-c900-5834-a3a8-6990b1c32ed5
+		summarizeBy: none
+		sourceColumn: Grupo de doenças
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8f9a5553-50ce-5c6f-8dd3-68493236a4f3
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dAgentes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "agentes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"agente_id", "agente", "grupo", "ordem"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"agente_id", Int64.Type}, {"agente", type text}, {"grupo", type text}, {"ordem", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"agente_id", "AgenteID"}, {"agente", "Agente"}, {"grupo", "Grupo de doenças"}, {"ordem", "Ordem"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

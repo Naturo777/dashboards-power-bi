@@ -1,0 +1,40 @@
+{
+  "name": "Mortalidade global",
+  "dataColors": [
+    "#C46F0D",
+    "#257DE0",
+    "#00B894",
+    "#6A4CE2",
+    "#EE7FAC",
+    "#008A17",
+    "#F2A600"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1D22",
+  "tableAccent": "#C46F0D",
+  "good": "#1A7F37",
+  "neutral": "#8A8F99",
+  "bad": "#C62828",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1D22"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B606B"
+    }
+  }
+}

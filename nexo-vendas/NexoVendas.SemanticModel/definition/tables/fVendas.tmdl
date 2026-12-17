@@ -1,0 +1,74 @@
+table fVendas
+	lineageTag: 5719732b-513d-5887-bd44-cfe09ee93154
+
+	column ItemID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c96fb71e-2d89-59e4-b0ab-ccf6b1f07478
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PedidoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba273d9f-3e07-561c-89df-1e6982cabd4d
+		summarizeBy: none
+		sourceColumn: PedidoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProdutoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a44b90a-32cb-5627-bde4-ae9bac3d297e
+		summarizeBy: none
+		sourceColumn: ProdutoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: b3130188-03c9-5c84-93d3-59c31c7f2405
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço unitário'
+		dataType: double
+		formatString: \R\$ #,0.00
+		lineageTag: d1acdb18-8be6-5d52-960b-db9077e6c5a1
+		summarizeBy: none
+		sourceColumn: Preço unitário
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo unitário'
+		dataType: double
+		formatString: \R\$ #,0.00
+		lineageTag: 9527c867-9340-5b55-8157-ed5393c2a6a2
+		summarizeBy: none
+		sourceColumn: Custo unitário
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fVendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "itens_venda.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"item_id", "pedido_id", "produto_id", "quantidade", "preco_unitario", "custo_unitario"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"item_id", Int64.Type}, {"pedido_id", Int64.Type}, {"produto_id", Int64.Type}, {"quantidade", Int64.Type}, {"preco_unitario", type number}, {"custo_unitario", type number}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"item_id", "ItemID"}, {"pedido_id", "PedidoID"}, {"produto_id", "ProdutoID"}, {"quantidade", "Quantidade"}, {"preco_unitario", "Preço unitário"}, {"custo_unitario", "Custo unitário"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

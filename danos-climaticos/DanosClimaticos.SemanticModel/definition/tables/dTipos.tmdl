@@ -1,0 +1,33 @@
+table dTipos
+	lineageTag: 3a9465d6-64f9-577e-ab8a-6a0e23c42d4c
+
+	column Tipo
+		dataType: string
+		lineageTag: 644bc3f6-feb5-5fa7-9fb2-59aff5d269c8
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 7971b071-e44d-58de-a4b2-725543630003
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dTipos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "tipos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"tipo", "grupo"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"tipo", type text}, {"grupo", type text}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"tipo", "Tipo"}, {"grupo", "Grupo"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

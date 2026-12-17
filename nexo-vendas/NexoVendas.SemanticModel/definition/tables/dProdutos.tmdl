@@ -1,0 +1,87 @@
+table dProdutos
+	lineageTag: 814de81a-abb5-5570-a9a2-1c0507fdff31
+
+	column ProdutoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab69463e-50c9-5669-986e-50f7a299b437
+		summarizeBy: none
+		sourceColumn: ProdutoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 7bf81e69-6938-52f6-ad9e-3144fa21da12
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 9607cf26-94d4-5669-85b6-412b726447a6
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: d41feaa0-7ede-566f-9507-b74f99e3acd4
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço de custo'
+		dataType: double
+		formatString: \R\$ #,0.00
+		lineageTag: 917f9494-c45c-5e4f-8819-453b59f1de6a
+		summarizeBy: none
+		sourceColumn: Preço de custo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço de venda'
+		dataType: double
+		formatString: \R\$ #,0.00
+		lineageTag: 0140d05e-cadd-5999-bb2b-5c94cab27027
+		summarizeBy: none
+		sourceColumn: Preço de venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estoque atual'
+		dataType: int64
+		formatString: #,0
+		lineageTag: ee607cbc-301c-5c38-86d3-12a3190c006a
+		summarizeBy: none
+		sourceColumn: Estoque atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estoque mínimo'
+		dataType: int64
+		formatString: #,0
+		lineageTag: e5bae537-531d-536c-b0d2-6cab174386cb
+		summarizeBy: none
+		sourceColumn: Estoque mínimo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dProdutos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "produtos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalhos, {"produto_id", "sku", "produto", "categoria", "preco_custo", "preco_venda", "estoque_atual", "estoque_minimo"}),
+				    Nulos = Table.TransformColumns(Colunas, {}, each if _ = "" then null else _),
+				    Tipos = Table.TransformColumnTypes(Nulos, {{"produto_id", Int64.Type}, {"sku", type text}, {"produto", type text}, {"categoria", type text}, {"preco_custo", type number}, {"preco_venda", type number}, {"estoque_atual", Int64.Type}, {"estoque_minimo", Int64.Type}}, "en-US"),
+				    Renomeadas = Table.RenameColumns(Tipos, {{"produto_id", "ProdutoID"}, {"sku", "SKU"}, {"produto", "Produto"}, {"categoria", "Categoria"}, {"preco_custo", "Preço de custo"}, {"preco_venda", "Preço de venda"}, {"estoque_atual", "Estoque atual"}, {"estoque_minimo", "Estoque mínimo"}})
+				in
+				    Renomeadas
+
+	annotation PBI_ResultType = Table

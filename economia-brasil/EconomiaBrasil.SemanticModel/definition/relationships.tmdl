@@ -1,0 +1,3 @@
+relationship ce246462-0d62-58bf-a67e-22abfe81339c
+	fromColumn: fIndicadores.Data
+	toColumn: dCalendario.Data
